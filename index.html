@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FHIR Box｜跨院 FHIR 中台實現跨層級醫院病歷互通發表會</title>
+  <meta name="description" content="資料能互通、規則能共用、應用能落地：FHIR Box 推動歷程、處長專文、祝賀影片與大事紀。2026 年 12 月 29 日發表會。">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/style.css?v=1.0.0">
+</head>
+<body>
+<div class="all-courses-page">
+
+  <!-- Header：沿用實驗室頁面導覽列，僅保留本活動三個區塊 -->
+  <header class="standalone-navbar" id="main-navbar">
+    <div class="navbar-container">
+      <div class="logo-container">
+        <a href="https://medstandard.mohw.gov.tw/" class="logo-link">
+          <img src="assets/logo.webp" alt="臺灣醫療資訊標準大平台 Logo">
+          <span class="logo-text">臺灣醫療資訊標準大平台</span>
+        </a>
+      </div>
+      <nav class="desktop-nav" aria-label="主要選單">
+        <ul class="nav-links-list">
+          <li><a href="#director-article" class="nav-link">處長專文</a></li>
+          <li><a href="#congrats-video" class="nav-link">祝賀影片</a></li>
+          <li><a href="#milestones" class="nav-link">推動大事紀</a></li>
+          <li><a href="#event-day" class="nav-link nav-link-cta">12/29 發表會</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="切換導覽選單" aria-expanded="false">
+        <span class="hamburger-box"><span class="hamburger-inner"></span></span>
+      </button>
+    </div>
+    <nav class="mobile-quick-nav" aria-label="行動版快速導覽">
+      <div class="mobile-quick-tabs-track">
+        <a href="#director-article" class="quick-tab-pill">處長專文</a>
+        <a href="#congrats-video" class="quick-tab-pill">祝賀影片</a>
+        <a href="#milestones" class="quick-tab-pill">推動大事紀</a>
+        <a href="#event-day" class="quick-tab-pill quick-tab-pill-cta">12/29 發表會</a>
+      </div>
+    </nav>
+    <div class="mobile-drawer-overlay" id="mobileDrawerOverlay">
+      <div class="mobile-drawer-panel">
+        <div class="mobile-drawer-header">
+          <span class="mobile-drawer-title">章節快速導覽</span>
+          <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="關閉選單">&times;</button>
+        </div>
+        <ul class="mobile-drawer-links">
+          <li><a href="#director-article" class="mobile-drawer-link"><span class="drawer-link-num">01</span><span class="drawer-link-text"><strong>處長專文</strong><span>FHIR Box：重新定義台灣電子病歷的國家級作業系統</span></span></a></li>
+          <li><a href="#congrats-video" class="mobile-drawer-link"><span class="drawer-link-num">02</span><span class="drawer-link-text"><strong>祝賀影片</strong><span>來自各界的祝福與期許</span></span></a></li>
+          <li><a href="#milestones" class="mobile-drawer-link"><span class="drawer-link-num">03</span><span class="drawer-link-text"><strong>推動大事紀</strong><span>2024–2026 推動歷程時間軸</span></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主視覺：更換為 12/29 發表會主視覺 -->
+  <section class="banner-area" id="event-day">
+    <img class="banner-visual" src="assets/main-visual.jpg" alt="資料能互通、規則能共用、應用能落地：跨院 FHIR 中台實現跨層級醫院病歷互通發表會，主辦單位衛生福利部資訊處">
+    <div class="event-strip">
+      <div class="event-strip-inner">
+        <div class="event-date">
+          <span class="event-date-label">發表會日期</span>
+          <strong>2026.12.29（二）</strong>
+          <span class="event-host">主辦單位｜衛生福利部資訊處</span>
+        </div>
+        <p class="event-tagline">資料能互通、規則能共用、應用能落地</p>
+        <div class="countdown" id="countdown" aria-live="polite">
+          <span class="countdown-label">距離發表會</span>
+          <strong id="countdownValue">—</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 處長專文（沿用實驗室頁面 quotes-section 樣式） -->
+  <section class="quotes-section" id="director-article">
+    <div class="quotes-container">
+      <p class="section-kicker">01｜處長專文</p>
+      <h2 class="quotes-title">FHIR Box：重新定義台灣電子病歷的國家級作業系統</h2>
+      <p class="article-byline">衛生福利部資訊處處長專文</p>
+      <div class="quote-card">
+        <div class="quote-text"><div class="quote-html">
+          <p>電子病歷碎片化是全球數位醫療共同面臨的挑戰，不僅造成病人照護不連續，也使醫療應用程式必須重複開發，難以累積高品質結構化資料，進而阻礙智慧醫療發展，並將大量行政成本與寶貴醫療資源耗費在重複作業上。</p>
+          <p>面對這項挑戰，歐盟透過立法建立統一的醫療資料標準，要求既有電子病歷逐步對齊；美國則主要透過商業化系統與市場機制推動系統整合。然而，前者需要長時間逐步轉換，可能耗時十年；後者若大規模替換既有系統，不僅成本高昂，也可能造成醫療服務不穩定，甚至浪費過去大量的資訊建設投資。</p>
+          <p class="pull-quote">台灣提出一條不同的道路：<strong>不替換既有電子病歷，而是在既有系統之上建立國家級資料交換層。</strong>透過統一資料標準與轉換工具，在不改變醫院原有系統的前提下，逐步完成全國電子病歷標準化與跨院互通。</p>
+          <p>衛福部進一步將這個資料中台定位為全功能的國家級醫療作業系統，而不只是單純的資料轉換工具，並以此發展三大生態系：</p>
+          <div class="eco-grid">
+            <article class="eco-card"><span class="eco-num">第一</span><h3>台灣健康資料空間</h3><p class="eco-en">TW Health Data Space</p><p>成為全國醫療資料交換樞紐，累積高品質、高結構化資料，提供國家智慧醫療發展所需的數據引擎。</p></article>
+            <article class="eco-card"><span class="eco-num">第二</span><h3>台灣健康規則空間</h3><p class="eco-en">TW Health Rule Space</p><p>運用 CQL 將政府與醫療機構的行政申報及公共衛生規則程式化，提升全國行政效率。</p></article>
+            <article class="eco-card"><span class="eco-num">第三</span><h3>台灣健康應用空間</h3><p class="eco-en">TW Health App Space</p><p>建立國家級醫療應用程式市集，讓醫院共享應用、分工合作，避免重複開發，形成完整的醫療應用生態系。</p></article>
+          </div>
+          <p>此外，整體架構搭配客製化高效能運算設備，加速資料處理與智慧醫療應用。</p>
+          <p>因此，FHIR Box 不只是一套資料交換平台，更是重新定義台灣電子病歷的國家級作業系統。台灣預計於 2025 年完成三家醫學中心試點、2026 年推動全國醫學中心互通，2027 年起擴展至約 300 家區域及地區醫院，最終延伸至全國上萬家診所。</p>
+          <div class="roadmap" aria-label="推動路徑">
+            <div><strong>2025</strong><span>三家醫學中心試點</span></div>
+            <div><strong>2026</strong><span>全國醫學中心互通</span></div>
+            <div><strong>2027 起</strong><span>約 300 家區域及地區醫院</span></div>
+            <div><strong>最終</strong><span>延伸至全國上萬家診所</span></div>
+          </div>
+          <p class="article-closing"><strong>這條不必汰換既有系統、以標準化促進互通、以平台帶動生態系的道路，不僅能加速台灣數位醫療發展，也有機會為全球其他國家提供一套更有效率、可負擔且可逐步實現的數位健康轉型新模式。</strong></p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 祝賀影片 -->
+  <section class="video-section" id="congrats-video">
+    <div class="section-inner">
+      <p class="section-kicker light">02｜祝賀影片</p>
+      <h2 class="section-title">來自各界的祝福與期許</h2>
+      <p class="section-lead">一路走來，感謝醫療院所、學研團隊與產業界夥伴共同投入。祝賀影片將於發表會當天在此播放。</p>
+      <!--
+        祝賀影片置入方式（擇一）：
+        1. YouTube：在 js/main.js 設定 CONGRATS_VIDEO_URL = "https://www.youtube.com/embed/影片ID"
+        2. 影片檔：將檔案放入 assets/，設定 CONGRATS_VIDEO_URL = "assets/congrats.mp4"（或 .webm）
+        設定後，下方佔位畫面會自動換成播放器。
+      -->
+      <div class="video-frame" id="videoFrame">
+        <img src="assets/main-visual.jpg" alt="" aria-hidden="true">
+        <div class="video-placeholder">
+          <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          <strong>祝賀影片即將登場</strong>
+          <span>影片連結提供後，即可在此直接播放</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 大事紀 -->
+  <section class="timeline-section" id="milestones">
+    <div class="section-inner">
+      <p class="section-kicker">03｜推動大事紀</p>
+      <h2 class="section-title dark">從徵案交流到跨層級互通：兩年多的推動歷程</h2>
+      <p class="section-lead dark">自 2024 年 10 月跨院 FHIR 資料中台試辦計畫徵案交流會啟程，歷經工作坊、試點布建、成果發表與認證實驗室成立，一步步走到 2026 年 12 月 29 日的發表會。</p>
+      <div class="stats-row">
+        <div><strong>2024.10–2026.12</strong><span>推動歷程</span></div>
+        <div><strong>30</strong><span>場重要活動（含 12/29 發表會）</span></div>
+        <div><strong>3</strong><span>大生態系：資料／規則／應用空間</span></div>
+      </div>
+      <div class="tl-filters" role="group" aria-label="大事紀篩選">
+        <button type="button" class="tl-filter active" data-filter="all">全部</button>
+        <button type="button" class="tl-filter" data-filter="2024">2024</button>
+        <button type="button" class="tl-filter" data-filter="2025">2025</button>
+        <button type="button" class="tl-filter" data-filter="2026">2026</button>
+        <button type="button" class="tl-filter" data-filter="milestone">只看里程碑</button>
+      </div>
+      <ol class="timeline" id="timeline">
+<li class="tl-item is-milestone" data-year="2024" data-milestone="1">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2024-10-25">2024.10.25</time><span class="tl-badge">里程碑</span></div>
+        <h3>2024年衛生福利部「跨院FHIR資料中台試辦計畫」徵案交流會</h3>
+        <p class="tl-loc">臺北生技園區一樓會議室(115台北市南港區忠孝東路七段508號)</p>
+      </article></li>
+<li class="tl-item is-milestone" data-year="2024" data-milestone="1">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2024-11-08">2024.11.08</time><span class="tl-badge">里程碑</span></div>
+        <h3>2024年衛生福利部SMART on FHIR工作坊</h3>
+        <p class="tl-loc">衛生福利部一樓大禮堂(台北市南港區忠孝東路六段488號)</p>
+      </article></li>
+<li class="tl-item" data-year="2024" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2024-11-11">2024.11.11</time></div>
+        <h3>FHIR工具工作坊訓練課程</h3>
+        <p class="tl-loc">臺北生技園區二樓多功能會議廳（115台北市南港區忠孝東路七段508號2樓）</p>
+      </article></li>
+<li class="tl-item" data-year="2024" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2024-11-12">2024.11.12</time></div>
+        <h3>2024年衛生福利部次世代數位醫療平台PAUL共創委託合作說明會</h3>
+        <p class="tl-loc">臺北生技園區一樓大會議室（115台北市南港區忠孝東路七段508號）</p>
+      </article></li>
+<li class="tl-item" data-year="2024" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2024-12-11">2024.12.11</time></div>
+        <h3>衛福部推動FHIR與DHP策略交流會議</h3>
+        <p class="tl-loc">衛福部205會議室</p>
+      </article></li>
+<li class="tl-item is-milestone" data-year="2025" data-milestone="1">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2025-02-20">2025.02.20</time><span class="tl-badge">里程碑</span></div>
+        <h3>FHIR資料中台啟動會議</h3>
+        <p class="tl-loc">衛福部201會議室(南港區忠孝東路六段488號2樓)</p>
+      </article></li>
+<li class="tl-item is-milestone" data-year="2025" data-milestone="1">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2025-03-12">2025.03.12</time><span class="tl-badge">里程碑</span></div>
+        <h3>醫療資訊標準大平台啟動會議＋辦理FHIR課程一天活動</h3>
+        <p class="tl-loc">臺大國際會議中心4樓402AB(100台北市中正區徐州路2號)</p>
+      </article></li>
+<li class="tl-item is-milestone" data-year="2025" data-milestone="1">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2025-07-30">2025.07.30</time><span class="tl-badge">里程碑</span></div>
+        <h3>前往台北馬偕布建/落地</h3>
+        <p class="tl-loc">台北馬偕醫院福音樓九樓第一講堂</p>
+      </article></li>
+<li class="tl-item" data-year="2025" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2025-10-13">2025.10.13</time></div>
+        <h3>CQL國際研討會</h3>
+        
+      </article></li>
+<li class="tl-item is-milestone" data-year="2025" data-milestone="1">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2025-10-14">2025.10.14</time><span class="tl-badge">里程碑</span></div>
+        <h3>智慧醫療SMART App上架徵案啟動大會暨工作坊</h3>
+        <p class="tl-loc">集思交通部國際會議中心5F集會堂</p>
+      </article></li>
+<li class="tl-item" data-year="2025" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2025-10-28">2025.10.28</time></div>
+        <h3>RxNorm Taiwan 2025 國際研討會暨實務工作坊</h3>
+        <p class="tl-loc">集思交通部國際會議中心 5F集會堂(台北市杭州南路一段24號5樓)</p>
+      </article></li>
+<li class="tl-item" data-year="2025" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2025-11-11">2025.11.11</time></div>
+        <h3>【FHIR 介紹及提案說明會】</h3>
+        <p class="tl-loc">台北生技園區 _ 2樓多功能會議室</p>
+      </article></li>
+<li class="tl-item is-milestone" data-year="2025" data-milestone="1">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2025-12-15">2025.12.15</time><span class="tl-badge">里程碑</span></div>
+        <h3>跨院中台成果發表會</h3>
+        <p class="tl-loc">台北生技園區2F 多功能廳</p>
+      </article></li>
+<li class="tl-item is-milestone" data-year="2025" data-milestone="1">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2025-12-23">2025.12.23</time><span class="tl-badge">里程碑</span></div>
+        <h3>第一屆國際 FHIR 伺服器效能競賽頒獎發表會</h3>
+        <p class="tl-loc">台北生技園區多功能廳(台北市南港區忠孝東路七段508號2樓)</p>
+      </article></li>
+<li class="tl-item" data-year="2026" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2026-01-14">2026.01.14</time></div>
+        <h3>主權雲應用發表會</h3>
+        <p class="tl-loc">衛生福利部大禮堂（台北市南港區忠孝東路6段488號1樓)</p>
+      </article></li>
+<li class="tl-item" data-year="2026" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2026-01-28">2026.01.28</time></div>
+        <h3>高算力中心暨跨國聯邦學習平台啟動大會</h3>
+        <p class="tl-loc">台北生技園區 多功能廳</p>
+      </article></li>
+<li class="tl-item" data-year="2026" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2026-02-04">2026.02.04</time></div>
+        <h3>「跨院FHIR資料中台試辦計畫」二階段徵案說明會</h3>
+        <p class="tl-loc">生技園區1樓大會議室</p>
+      </article></li>
+<li class="tl-item" data-year="2026" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2026-02-09">2026.02.09</time></div>
+        <h3>115年衛生福利部「跨院FHIR資料中台試辦計畫」工作坊</h3>
+        <p class="tl-loc">台北集思北科會議中心 _ 2 樓貝塔廳 (臺北市大安區忠孝東路三段1號2樓)</p>
+      </article></li>
+<li class="tl-item" data-year="2026" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2026-04-13">2026.04.13</time></div>
+        <h3>第一屆「臺灣50優良SMART應用程式頒獎典禮暨SMART SUMMIT國際論壇」</h3>
+        <p class="tl-loc">TICC台北國際會議中心-201會議室  (臺北市信義區信義路五段1號2樓)</p>
+      </article></li>
+<li class="tl-item" data-year="2026" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2026-04-17">2026.04.17</time></div>
+        <h3>115年度「電子病歷FHIR資料標準化與跨院轉換第二期試辦計畫」第一梯次說明會議</h3>
+        <p class="tl-loc">衛福部303會議室</p>
+      </article></li>
+<li class="tl-item" data-year="2026" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2026-04-30">2026.04.30</time></div>
+        <h3>公私協力FHIR 廠商認證交流會</h3>
+        <p class="tl-loc">台大醫院國際會議中心301會議室(臺北市中正區徐州路2號三樓)</p>
+      </article></li>
+<li class="tl-item" data-year="2026" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2026-05-12">2026.05.12</time></div>
+        <h3>115年FHIR補助案</h3>
+        <p class="tl-loc">衛福部資訊處小會議室(暫定)</p>
+      </article></li>
+<li class="tl-item is-milestone" data-year="2026" data-milestone="1">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2026-06-02">2026.06.02</time><span class="tl-badge">里程碑</span></div>
+        <h3>FHIR BOX說明會</h3>
+        <p class="tl-loc">台北生技園區一樓會議室 (預借中)</p>
+      </article></li>
+<li class="tl-item" data-year="2026" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2026-07-31">2026.07.31</time></div>
+        <h3>辦理國家電子病歷認證實驗室認證辦法說明會</h3>
+        <p class="tl-loc">台北生技園區一樓</p>
+      </article></li>
+<li class="tl-item" data-year="2026" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2026-08-05">2026.08.05</time></div>
+        <h3>辦理國家電子病歷認證實驗室認證辦法說明會</h3>
+        <p class="tl-loc">集思北科大會議中心2F 感恩廳(臺北市大安區忠孝東路三段1號2樓)</p>
+      </article></li>
+<li class="tl-item" data-year="2026" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2026-08-11">2026.08.11</time></div>
+        <h3>115年度「電子病歷FHIR資料標準化與跨院轉換第二期試辦計畫」 第二梯次說明會</h3>
+        <p class="tl-loc">衛福部201會議室</p>
+      </article></li>
+<li class="tl-item is-milestone" data-year="2026" data-milestone="1">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2026-08-18">2026.08.18</time><span class="tl-badge">里程碑</span></div>
+        <h3>奠立國家級數位醫療的基石，國家醫療資訊認證實驗室成立大會</h3>
+        <p class="tl-loc">衛福部一樓大禮堂(台北市南港區忠孝東路6段488號1樓)</p>
+      </article></li>
+<li class="tl-item" data-year="2026" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2026-08-20">2026.08.20</time></div>
+        <h3>115年度「電子病歷FHIR資料標準化與跨院轉換第二期試辦計畫」 第一次線上會議</h3>
+        <p class="tl-loc">Microsoft Teams 會議</p>
+      </article></li>
+<li class="tl-item" data-year="2026" data-milestone="0">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2026-12-07">2026.12.07</time></div>
+        <h3>RxNorm Taiwan 202 6國際研討會</h3>
+        
+      </article></li>
+<li class="tl-item is-milestone is-finale" data-year="2026" data-milestone="1">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="tl-card">
+        <div class="tl-meta"><time datetime="2026-12-29">2026.12.29（二）</time><span class="tl-badge">發表會</span></div>
+        <h3>資料能互通、規則能共用、應用能落地：跨院 FHIR 中台實現跨層級醫院病歷互通發表會</h3>
+        <p class="tl-loc">主辦單位：衛生福利部資訊處</p>
+      </article></li>
+
+      </ol>
+      <p class="tl-empty" id="tlEmpty" hidden>此分類目前沒有活動。</p>
+    </div>
+  </section>
+
+  <!-- Footer：沿用實驗室頁面頁尾 -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top-columns">
+        <a href="https://medstandard.mohw.gov.tw/" class="footer-logo-link">
+          <img src="assets/logo.webp" alt="臺灣醫療資訊標準大平台 Logo" class="footer-logo">
+          <span class="footer-logo-text">臺灣醫療資訊標準大平台</span>
+        </a>
+        <div class="social-circle-list">
+          <a href="https://www.youtube.com/channel/UCq4faIq5dri0n66RtLGRrWQ" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="#001f54"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=61584176884898" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="#001f54"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
+          <a href="https://www.threads.com/@mohw_digital_health_platform" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="Threads"><svg width="18" height="18" viewBox="0 0 24 24" fill="#001f54"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm5.4 7.2a5.6 5.6 0 0 0-3.5-1.1c-2.9 0-5 2.2-5 5s2.1 5 5 5c1.7 0 3.2-.7 4.2-2l-1.4-1.2a3.4 3.4 0 0 1-2.8 1.4c-1.9 0-3.2-1.4-3.2-3.2s1.3-3.2 3.2-3.2c.8 0 1.6.3 2.1.8l1.4-1.5z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-info">
+        <span>電話：(03) 591-9291</span>
+        <span>Email：<a href="mailto:medstandard@itri.org.tw">medstandard@itri.org.tw</a></span>
+        <span>地址：115204 台北市南港區忠孝東路 6 段 488 號</span>
+      </div>
+      <p class="footer-note">主辦單位：衛生福利部資訊處｜FHIR Box 跨院 FHIR 中台實現跨層級醫院病歷互通發表會</p>
+    </div>
+  </footer>
+</div>
+<script src="js/main.js?v=1.0.0"></script>
+</body>
+</html>
