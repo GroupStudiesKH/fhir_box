@@ -149,6 +149,22 @@ ul,ol{list-style:none}button{font:inherit;cursor:pointer;background:none;border:
   .tl-item.is-milestone .tl-dot,.tl-item.is-milestone:nth-child(even) .tl-dot{left:0}
 }
 
+/* 04 附件下載 */
+.downloads-section{padding:4.5rem 1.25rem;background:linear-gradient(180deg,#fff 0%,#f0f6fc 100%);border-top:1px solid #e2e8f0}
+.download-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1040px;margin:0 auto}
+.download-card{background:#fff;border:1px solid var(--color-border);border-top:4px solid #0284c7;border-radius:16px;padding:24px;box-shadow:0 6px 20px rgba(2,41,100,.07);display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.download-card:hover{transform:translateY(-3px);border-color:#0284c7;box-shadow:0 12px 28px rgba(2,41,100,.12)}
+.download-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.download-badge{font-size:12px;font-weight:800;letter-spacing:.06em;color:#0369a1;background:#e0f2fe;border-radius:999px;padding:3px 12px}
+.download-format{font-size:12px;font-weight:700;color:#64748b;letter-spacing:.04em}
+.download-card h3{font-size:1.08rem;line-height:1.55;color:#0f172a;margin-bottom:10px}
+.download-meta{font-size:.88rem;color:#64748b;margin-bottom:22px}
+.download-btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 16px;border-radius:10px;background:var(--color-primary);color:#fff;font-size:.95rem;font-weight:700;transition:background-color .2s ease}
+.download-btn:hover{background:#0284c7;color:#fff}
+.download-btn:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+@media(max-width:900px){.download-grid{grid-template-columns:1fr}.downloads-section{padding:3.5rem 1.25rem}}
+@media(prefers-reduced-motion:reduce){.download-card,.download-btn{transition:none}.download-card:hover{transform:none}}
+
 /* Footer（同實驗室頁面） */
 .footer{background:var(--color-primary);color:#fff;padding:48px 24px 32px}
 .footer-container{max-width:1200px;margin:0 auto}
