@@ -68,9 +68,11 @@ ul,ol{list-style:none}button{font:inherit;cursor:pointer;background:none;border:
 }
 
 /* 主視覺 + 活動資訊列 */
-.banner-area{background:#0b6cb8}
-.banner-visual-wrap{position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;max-height:calc(100svh - 66px - 96px);background:#0b6cb8}
-.banner-visual{width:100%;height:100%;object-fit:cover;object-position:center top}
+.banner-area{background:linear-gradient(90deg,#114692 0%,#12338a 28%,#278ac8 72%,#3e96c4 100%)}
+/* 主視覺在任何螢幕高度皆完整顯示（不裁切伺服器與台灣），寬度不足時左右以同色系藍色與羽化遮罩自然過渡至背景 */
+.banner-visual-wrap{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:center;height:min(56.19vw,max(260px,calc(100svh - 66px - 96px)));background:linear-gradient(90deg,#114692 0%,#12338a 26%,#1b6cb5 52%,#278ac8 78%,#3e96c4 100%)}
+.banner-visual-wrap::before{content:"";position:absolute;inset:-24px;background:url("../assets/main-visual-16x9.webp") center/cover no-repeat;filter:blur(34px) saturate(1.06);transform:scale(1.08);opacity:.92;pointer-events:none}
+.banner-visual{position:relative;z-index:1;width:auto;height:100%;max-width:100%;object-fit:contain;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 6%,#000 94%,transparent 100%)}
 .event-strip{background:linear-gradient(90deg,#022154,#03408a 55%,#0284c7);color:#fff}
 .event-strip-inner{max-width:1200px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
 .event-date{display:flex;flex-direction:column}
@@ -81,7 +83,7 @@ ul,ol{list-style:none}button{font:inherit;cursor:pointer;background:none;border:
 .countdown{text-align:right;display:flex;flex-direction:column}
 .countdown-label{font-size:12px;letter-spacing:.18em;opacity:.85}
 .countdown strong{font-size:1.7rem;line-height:1.2}
-@media(max-width:768px){.banner-visual-wrap{max-height:none}.event-strip-inner{flex-direction:column;align-items:flex-start}.countdown{text-align:left}}
+@media(max-width:768px){.banner-visual-wrap{height:auto;aspect-ratio:16/9}.banner-visual{width:100%;height:100%;-webkit-mask-image:none;mask-image:none}.event-strip-inner{flex-direction:column;align-items:flex-start}.countdown{text-align:left}}
 
 /* 共用區塊標題 */
 .section-inner{max-width:1200px;margin:0 auto}
