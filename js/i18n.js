@@ -15,7 +15,7 @@ window.FHIR_BOX_I18N_EN = {
     hoursMins: (h, m) => `${h}h ${m}m`
   },
   text: {
-    "nav.brand": "Taiwan Health Information Standards Platform",
+    "nav.brand": "Cross-Hospital FHIR Hub Cross-Tier EHR Interoperability Launch Event",
     "nav.article": "Director's Essay",
     "nav.milestones": "Milestones",
     "nav.event": "Dec 29 Launch",
@@ -61,6 +61,7 @@ window.FHIR_BOX_I18N_EN = {
     "tl.filterAll": "All",
     "tl.filterMilestone": "Milestones Only",
     "tl.empty": "No events in this category.",
+    "footer.brand": "Taiwan Health Information Standards Platform",
     "footer.tel": "Tel: +886-3-591-9291",
     "footer.addr": "Address: No. 488, Sec. 6, Zhongxiao E. Rd., Nangang Dist., Taipei 115204, Taiwan",
     "footer.note": "Organizer: Department of Information Management, Ministry of Health and Welfare | FHIR Box Cross-Tier Hospital EHR Interoperability Launch Event"
