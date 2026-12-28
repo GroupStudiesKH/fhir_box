@@ -516,13 +516,14 @@ button {
 }
 
 .hero-hardware-wrap {
-  margin-top: 8px;
-  max-width: 470px;
+  margin-top: -44px;
+  max-width: none;
 }
 
 .hero-hardware-img {
-  width: 100%;
-  height: auto;
+  height: 367px;
+  width: auto;
+  max-width: none;
   filter: drop-shadow(0 20px 30px rgba(3, 18, 52, .45));
 }
 
@@ -687,8 +688,15 @@ button {
   }
 
   .hero-hardware-wrap {
-    max-width: 360px;
-    margin: 12px auto 0;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .hero-hardware-img {
+    height: auto;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
   }
 
   .event-strip-inner {
