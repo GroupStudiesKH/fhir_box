@@ -1194,9 +1194,12 @@ html[lang="en"] .essay-intro-text p {
 =========================== */
 .video-archive-section {
   padding: 5rem 1.25rem 5.5rem;
-  background:
-    linear-gradient(135deg, rgba(12, 47, 110, .86) 0%, rgba(7, 30, 75, .94) 100%),
-    url("../assets/hero-bg.webp") center/cover no-repeat;
+  background-color: #1c4487;
+  background-image: url("../assets/bg-blue-abstract.webp");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-blend-mode: multiply;
   color: #f1f5f9;
 }
 
