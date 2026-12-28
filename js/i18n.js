@@ -15,7 +15,7 @@ window.FHIR_BOX_I18N_EN = {
     hoursMins: (h, m) => `${h}h ${m}m`
   },
   text: {
-    "nav.brand": "Cross-Hospital FHIR Hub Cross-Tier EHR Interoperability Launch Event",
+    "nav.brand": "Cross-Hospital FHIR Launch Event",
     "nav.article": "Director's Essay",
     "nav.milestones": "Milestones",
     "nav.videos": "Event Videos",

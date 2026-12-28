@@ -261,23 +261,24 @@
   overlay.addEventListener("click", (e) => { if (e.target === overlay) setDrawer(false); });
   overlay.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
 
-  // 大事紀篩選
+  // 大事紀篩選（預設顯示 2026）
   const empty = document.getElementById("tlEmpty");
-  document.querySelectorAll(".tl-filter").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tl-filter").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const f = btn.dataset.filter;
-      let shown = 0;
-      tlItems.forEach((item) => {
-        const ok = f === "all" || item.dataset.year === f ||
-          (f === "milestone" && item.dataset.milestone === "1");
-        item.hidden = !ok;
-        if (ok) shown++;
-      });
-      empty.hidden = shown > 0;
+  const tlFilterBtns = [...document.querySelectorAll(".tl-filter")];
+  function applyTimelineFilter(f) {
+    tlFilterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === f));
+    let shown = 0;
+    tlItems.forEach((item) => {
+      const ok = f === "all" || item.dataset.year === f ||
+        (f === "milestone" && item.dataset.milestone === "1");
+      item.hidden = !ok;
+      if (ok) shown++;
     });
+    if (empty) empty.hidden = shown > 0;
+  }
+  tlFilterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => applyTimelineFilter(btn.dataset.filter));
   });
+  applyTimelineFilter("2026");
 
   // 03 歷年活動紀錄影片：Vimeo 分段播放器控制
   const vimeoIframe = document.getElementById("archiveVimeoPlayer");
@@ -290,6 +291,7 @@
     let vimeoPlayer = null;
     let lockedChapterIndex = null;
     let isSeeking = false;
+    let seekGuardTimer = null;
 
     function setActiveChapterUI(index, scrollIntoView) {
       activeVideoIndex = index;
@@ -306,10 +308,19 @@
       }
     }
 
+    function disableCaptions(player) {
+      if (!player || typeof player.disableTextTrack !== "function") return;
+      player.disableTextTrack().catch(() => {});
+    }
+
     function ensurePlayer() {
       if (vimeoPlayer) return vimeoPlayer;
       if (typeof window.Vimeo !== "undefined" && window.Vimeo.Player) {
         vimeoPlayer = new window.Vimeo.Player(vimeoIframe);
+
+        // 關閉 CC 字幕軌
+        vimeoPlayer.ready().then(() => disableCaptions(vimeoPlayer)).catch(() => {});
+        vimeoPlayer.on("loaded", () => disableCaptions(vimeoPlayer));
 
         // 讀取完整片長，自動補齊最後一段的精確結束時間與長度
         vimeoPlayer.getDuration().then((duration) => {
@@ -339,7 +350,12 @@
             lockedChapterIndex !== null
           ) {
             const lockedCh = videoChapters[lockedChapterIndex];
-            if (lockedCh && lockedCh.end !== null && sec >= lockedCh.end - 0.15) {
+            if (
+              lockedCh &&
+              lockedCh.end !== null &&
+              sec >= lockedCh.end - 0.15 &&
+              sec < lockedCh.end + 3
+            ) {
               lockedChapterIndex = null;
               vimeoPlayer.pause().catch(() => {});
               return;
@@ -369,24 +385,53 @@
       const player = ensurePlayer();
       if (player) {
         isSeeking = true;
+        clearTimeout(seekGuardTimer);
+        seekGuardTimer = setTimeout(() => { isSeeking = false; }, 1500);
+
         player
-          .setCurrentTime(ch.start)
+          .ready()
+          .then(() => {
+            disableCaptions(player);
+            return player.setCurrentTime(ch.start);
+          })
+          .then(() => player.play())
           .then(() => {
             isSeeking = false;
-            return player.play();
+            clearTimeout(seekGuardTimer);
           })
           .catch(() => {
-            isSeeking = false;
+            // 若瀏覽器政策阻擋未靜音自動播放，改以靜音啟動並跳轉至該區段
+            player
+              .setMuted(true)
+              .then(() => player.setCurrentTime(ch.start))
+              .then(() => player.play())
+              .catch(() => {})
+              .finally(() => {
+                isSeeking = false;
+                clearTimeout(seekGuardTimer);
+              });
           });
       } else if (baseVimeoSrc) {
-        // 離線或 SDK 尚未載入時，退回以 Vimeo URL hash 時間戳跳轉
+        // 離線或 SDK 尚未載入時，退回以 Vimeo URL hash 時間戳跳轉並自動播放
         const sep = baseVimeoSrc.includes("?") ? "&" : "?";
         vimeoIframe.src = `${baseVimeoSrc}${sep}autoplay=1#t=${ch.start}s`;
       }
     }
 
+    const videoPlayerCol = vimeoIframe.closest(".video-player-col");
+    const mobileVideoQuery = window.matchMedia("(max-width: 960px)");
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
     videoChapters.forEach((ch) => {
-      ch.btn.addEventListener("click", () => playChapter(ch.index, false));
+      ch.btn.addEventListener("click", () => {
+        playChapter(ch.index, false);
+        if (mobileVideoQuery.matches && videoPlayerCol) {
+          videoPlayerCol.scrollIntoView({
+            behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+            block: "start"
+          });
+        }
+      });
     });
 
     if (prevChapterBtn) {
