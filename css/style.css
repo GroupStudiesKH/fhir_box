@@ -534,6 +534,10 @@ button {
   max-width: none;
 }
 
+.hero-countdown-slot {
+  display: none;
+}
+
 .hero-hardware-img {
   height: 367px;
   width: auto;
@@ -726,11 +730,174 @@ button {
   }
 }
 
+@media (max-width: 768px) {
+  .hero-container {
+    padding: 24px 20px 28px;
+    min-height: auto;
+  }
+
+  .hero-org-bar {
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: nowrap;
+  }
+
+  .hero-mohw {
+    gap: 8px;
+  }
+
+  .hero-mohw-seal {
+    width: 30px;
+    height: 30px;
+  }
+
+  .hero-mohw-text strong {
+    font-size: .92rem;
+    letter-spacing: .08em;
+  }
+
+  .hero-mohw-text span {
+    font-size: .56rem;
+  }
+
+  .hero-org-divider {
+    height: 24px;
+  }
+
+  .hero-org-label {
+    font-size: .66rem;
+  }
+
+  .hero-organizer strong {
+    font-size: .8rem;
+  }
+
+  .hero-eyebrow {
+    font-size: clamp(.95rem, 4vw, 1.15rem);
+    margin-bottom: 6px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.48rem, 6.2vw, 1.9rem);
+    line-height: 1.32;
+    margin-bottom: 14px;
+  }
+
+  .hero-subblock {
+    max-width: 100%;
+    margin-bottom: 14px;
+  }
+
+  .hero-sub-label {
+    font-size: .76rem;
+    margin-bottom: 5px;
+  }
+
+  .hero-sub-rule {
+    margin-bottom: 6px;
+  }
+
+  .hero-sub-en {
+    font-size: .84rem;
+    line-height: 1.45;
+  }
+
+  .hero-hardware-wrap {
+    margin: 8px 0 0;
+    max-width: 58%;
+  }
+
+  .hero-hardware-img {
+    width: clamp(190px, 52vw, 260px);
+    height: auto;
+    margin: 0;
+  }
+
+  .hero-map-col {
+    top: auto;
+    bottom: -24px;
+    right: -22px;
+    opacity: 1;
+  }
+
+  .hero-map-img {
+    height: clamp(380px, 102vw, 490px);
+    width: auto;
+  }
+
+  .hero-countdown-slot {
+    display: block;
+    margin-top: clamp(64px, 18vw, 104px);
+  }
+
+  .hero-countdown-slot .countdown {
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    align-items: flex-start;
+    text-align: left;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .hero-countdown-slot .countdown-label {
+    color: rgba(255, 255, 255, .92);
+    font-size: .8rem;
+    font-weight: 600;
+  }
+
+  .hero-countdown-slot .countdown-digits {
+    gap: 10px;
+  }
+
+  .hero-countdown-slot .cd-unit strong,
+  .hero-countdown-slot .cd-sep,
+  .hero-countdown-slot .countdown-digits.is-single strong {
+    color: #fff;
+  }
+
+  .hero-countdown-slot .cd-unit strong {
+    font-size: 2.35rem;
+  }
+
+  .hero-countdown-slot .cd-sep {
+    font-size: 2rem;
+    margin-top: 2px;
+  }
+
+  .hero-countdown-slot .cd-unit small {
+    color: rgba(255, 255, 255, .88);
+    font-size: .64rem;
+    margin-top: 4px;
+  }
+
+  .event-strip-inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 24px 20px;
+  }
+
+  .event-info-label {
+    font-size: .85rem;
+  }
+
+  .event-info-value {
+    font-size: 1.32rem;
+  }
+
+  .event-info-sub {
+    font-size: .85rem;
+  }
+}
+
 @media (max-width: 560px) {
   .event-strip-inner {
     grid-template-columns: 1fr;
   }
-  .countdown {
+  .event-strip .countdown {
     width: 100%;
     flex-direction: row;
     justify-content: space-between;

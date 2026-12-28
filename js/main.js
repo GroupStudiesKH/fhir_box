@@ -240,6 +240,26 @@
   applyLang(initialLang, false);
   setInterval(renderCountdown, 60000);
 
+  // 手機版主視覺：將倒數計時移入藍色主視覺左下角，桌面版放回活動資訊列
+  const countdownEl = document.getElementById("countdown");
+  const heroCountdownSlot = document.getElementById("heroCountdownSlot");
+  const eventStripInner = document.querySelector(".event-strip-inner");
+  if (countdownEl && heroCountdownSlot && eventStripInner) {
+    const mobileHeroQuery = window.matchMedia("(max-width: 768px)");
+    function syncCountdownPlacement(e) {
+      const target = e.matches ? heroCountdownSlot : eventStripInner;
+      if (countdownEl.parentElement !== target) {
+        target.appendChild(countdownEl);
+      }
+    }
+    syncCountdownPlacement(mobileHeroQuery);
+    if (typeof mobileHeroQuery.addEventListener === "function") {
+      mobileHeroQuery.addEventListener("change", syncCountdownPlacement);
+    } else if (typeof mobileHeroQuery.addListener === "function") {
+      mobileHeroQuery.addListener(syncCountdownPlacement);
+    }
+  }
+
   // 手機抽屜選單
   const toggle = document.getElementById("mobileMenuToggle");
   const overlay = document.getElementById("mobileDrawerOverlay");
