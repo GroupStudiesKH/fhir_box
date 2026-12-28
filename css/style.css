@@ -1,6 +1,7 @@
 /* FHIR Box 12/29 活動頁面 v3.0 — 依設計預覽圖重新打造視覺與排版 */
 :root {
   --font-base: 'Source Han Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --brand-primary: #022964;
   --color-primary: #0b2d6b;
   --color-navy-deep: #071e4b;
   --color-sky: #0284c7;
@@ -137,13 +138,15 @@ button {
   background: rgba(2, 132, 199, .08);
 }
 
-.nav-link-cta {
+.nav-link-cta,
+.nav-link.is-active {
   background: var(--color-primary);
   color: #fff;
   font-weight: 700;
 }
 
-.nav-link-cta:hover {
+.nav-link-cta:hover,
+.nav-link.is-active:hover {
   background: #03408a;
   color: #fff;
 }
@@ -288,7 +291,8 @@ button {
   white-space: nowrap;
 }
 
-.quick-tab-pill-cta {
+.quick-tab-pill-cta,
+.quick-tab-pill.is-active {
   background: var(--color-primary);
   color: #fff;
   border-color: var(--color-primary);
@@ -345,6 +349,16 @@ button {
   padding: 14px 6px;
   border-bottom: 1px solid #e2e8f0;
   align-items: flex-start;
+  border-radius: 8px;
+  transition: background-color .18s;
+}
+
+.mobile-drawer-link.is-active {
+  background: #f0f9ff;
+}
+
+.mobile-drawer-link.is-active .drawer-link-text strong {
+  color: var(--brand-primary, #022964);
 }
 
 .drawer-link-num {
@@ -968,7 +982,7 @@ button {
   font-style: normal;
   line-height: 135%;
   letter-spacing: 0;
-  color: var(--color-ink);
+  color: var(--brand-primary, #022964);
   text-align: center;
   margin-bottom: 2.75rem;
 }
@@ -1016,7 +1030,7 @@ button {
 .director-name {
   font-size: 1.32rem;
   font-weight: 800;
-  color: var(--color-ink);
+  color: var(--brand-primary, #022964);
   letter-spacing: .04em;
 }
 
@@ -1037,13 +1051,18 @@ html[lang="en"] .essay-intro-text p {
 }
 
 .essay-intro-text strong {
-  color: var(--color-ink);
+  color: var(--brand-primary, #022964);
+}
+
+.essay-intro-text .pull-quote strong {
+  color: #0068A8;
+  font-weight: 700;
 }
 
 .eco-lead {
   font-size: 1.08rem;
   font-weight: 700;
-  color: var(--color-ink);
+  color: var(--brand-primary, #022964);
   line-height: 1.75;
   margin-bottom: 22px;
 }
@@ -1103,7 +1122,7 @@ html[lang="en"] .essay-intro-text p {
 .eco-card h3 {
   font-size: 1.18rem;
   font-weight: 800;
-  color: var(--color-ink);
+  color: var(--brand-primary, #022964);
   margin-bottom: 10px;
 }
 
@@ -1122,7 +1141,7 @@ html[lang="en"] .essay-intro-text p {
   gap: 5px;
   font-size: .86rem;
   font-weight: 700;
-  color: var(--color-ink);
+  color: var(--brand-primary, #022964);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1205,11 +1224,11 @@ html[lang="en"] .essay-intro-text p {
   font-style: normal;
   line-height: 165%;
   letter-spacing: 0;
-  color: var(--color-ink);
+  color: var(--brand-primary, #022964);
 }
 
 .article-closing strong {
-  color: var(--color-ink);
+  color: var(--brand-primary, #022964);
   font-weight: 700;
 }
 

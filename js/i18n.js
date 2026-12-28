@@ -89,7 +89,7 @@ window.FHIR_BOX_I18N_EN = {
   },
   html: {
     "hero.title": "Cross-Hospital FHIR Hub:<br>Cross-Tier EHR Interoperability Launch",
-    "article.pullQuote": "Taiwan charts a different path: <strong class=\"essay-highlight\">instead of replacing existing EHR systems, we build a national data exchange layer on top of them.</strong> Through unified data standards and transformation tools, hospitals achieve nationwide EHR standardization and cross-hospital interoperability without overhauling their existing systems.",
+    "article.pullQuote": "Taiwan charts a different path: <strong>instead of replacing existing EHR systems, we build a national data exchange layer on top of them.</strong> Through unified data standards and transformation tools, hospitals achieve nationwide EHR standardization and cross-hospital interoperability without overhauling their existing systems.",
     "article.p3": "The Ministry of Health and Welfare (MOHW) further positions this data hub not merely as a format conversion tool,<br>but as a full-featured national healthcare operating system supporting three major ecosystems:",
     "article.p5": "Taiwan plans to complete pilots at three medical centers in 2025 and achieve nationwide medical center interoperability in 2026,<br>expanding to approximately 300 regional and district hospitals starting in 2027, and ultimately reaching more than ten thousand clinics nationwide."
   },

@@ -257,6 +257,91 @@
     overlay.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
   }
 
+  // 導覽列 tab 選中狀態：依滑動區塊與點擊即時同步
+  const navSectionIds = ["launch-videos", "director-article", "event-videos"];
+  const navSections = navSectionIds
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  const navTabLinks = Array.from(
+    document.querySelectorAll(".nav-links-list .nav-link, .mobile-quick-tabs-track .quick-tab-pill, .mobile-drawer-link")
+  );
+
+  if (navSections.length > 0 && navTabLinks.length > 0) {
+    let activeSectionId = navSections[0].id;
+    let navClickLockUntil = 0;
+    let scrollSpyRaf = null;
+
+    function setActiveNavTab(targetId) {
+      activeSectionId = targetId;
+      navTabLinks.forEach((link) => {
+        const href = link.getAttribute("href") || "";
+        const matched = href === `#${targetId}`;
+        link.classList.toggle("is-active", matched);
+        if (matched) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    function updateActiveNavFromScroll() {
+      scrollSpyRaf = null;
+      if (Date.now() < navClickLockUntil) return;
+
+      const docEl = document.documentElement;
+      const atBottom = window.innerHeight + window.scrollY >= docEl.scrollHeight - 4;
+      if (atBottom) {
+        const lastId = navSections[navSections.length - 1].id;
+        if (lastId !== activeSectionId) setActiveNavTab(lastId);
+        return;
+      }
+
+      const navbar = document.getElementById("main-navbar");
+      const navHeight = navbar ? navbar.getBoundingClientRect().height : 72;
+      const triggerY = navHeight + Math.min(120, window.innerHeight * 0.25);
+
+      let currentId = navSections[0].id;
+      for (const sec of navSections) {
+        if (sec.getBoundingClientRect().top <= triggerY) {
+          currentId = sec.id;
+        }
+      }
+      if (currentId !== activeSectionId) {
+        setActiveNavTab(currentId);
+      }
+    }
+
+    navTabLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        const href = link.getAttribute("href") || "";
+        const targetId = href.startsWith("#") ? href.slice(1) : "";
+        if (navSectionIds.includes(targetId)) {
+          navClickLockUntil = Date.now() + 700;
+          setActiveNavTab(targetId);
+        }
+      });
+    });
+
+    window.addEventListener("scroll", () => {
+      if (scrollSpyRaf === null) {
+        scrollSpyRaf = window.requestAnimationFrame(updateActiveNavFromScroll);
+      }
+    }, { passive: true });
+
+    window.addEventListener("hashchange", () => {
+      const hashId = window.location.hash.replace(/^#/, "");
+      if (navSectionIds.includes(hashId)) {
+        navClickLockUntil = Date.now() + 700;
+        setActiveNavTab(hashId);
+      }
+    });
+
+    const initialHash = window.location.hash.replace(/^#/, "");
+    if (navSectionIds.includes(initialHash)) {
+      setActiveNavTab(initialHash);
+    } else {
+      updateActiveNavFromScroll();
+    }
+  }
+
   // 歷年活動紀錄影片：Vimeo 分段播放器控制
   const vimeoIframe = document.getElementById("archiveVimeoPlayer");
   const segmentLockInput = document.getElementById("videoSegmentLock");
