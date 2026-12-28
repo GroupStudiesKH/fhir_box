@@ -73,7 +73,7 @@ button {
 }
 
 .navbar-container {
-  max-width: 1200px;
+  max-width: 1208px;
   margin: 0 auto;
   padding: 10px 24px;
   display: flex;
@@ -387,7 +387,7 @@ button {
 
 .hero-container {
   position: relative;
-  max-width: 1200px;
+  max-width: 1208px;
   margin: 0 auto;
   padding: 48px 24px 36px;
   display: flex;
@@ -552,7 +552,7 @@ button {
 }
 
 .event-strip-inner {
-  max-width: 1200px;
+  max-width: 1208px;
   margin: 0 auto;
   padding: 20px 24px;
   display: grid;
@@ -720,7 +720,7 @@ button {
    共用區塊標題
 =========================== */
 .section-inner {
-  max-width: 1120px;
+  max-width: 1160px;
   margin: 0 auto;
 }
 
@@ -918,7 +918,7 @@ button {
 .quotes-section {
   position: relative;
   overflow: hidden;
-  padding: 4.5rem 1.25rem 5rem;
+  padding: 4.5rem 0 5rem;
   background: linear-gradient(180deg, #ffffff 0%, #f4f8fc 52%, #edf4fb 100%);
   color: var(--color-text);
 }
@@ -946,8 +946,9 @@ button {
 }
 
 .quotes-container {
-  max-width: 1000px;
+  max-width: 1208px;
   margin: 0 auto;
+  padding: 0 24px;
   position: relative;
   z-index: 1;
 }
@@ -1583,7 +1584,7 @@ html[lang="en"] .essay-intro-text p {
 }
 
 .footer-container {
-  max-width: 1120px;
+  max-width: 1160px;
   margin: 0 auto;
 }
 
