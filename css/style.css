@@ -569,45 +569,51 @@ button {
 }
 
 .event-info-value {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #0068A8;
-  line-height: 1.35;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  font-style: normal;
+  color: #172A88;
+  line-height: 140%;
+  letter-spacing: 0;
 }
 
 .event-info-sub {
-  font-size: .78rem;
+  font-size: .82rem;
   color: #64748b;
 }
 
 .countdown {
   text-align: center;
-  padding-left: 24px;
-  border-left: 1px solid #e2e8f0;
+  padding: 14px 28px;
+  background: #FFFFFF;
+  border-radius: 10px;
+  border-left: none;
+  box-shadow: 0 4px 14px rgba(0, 104, 168, .06);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  min-width: 152px;
+  gap: 4px;
+  min-width: 196px;
 }
 
 .countdown-label {
-  font-size: .76rem;
+  font-size: 13px;
   font-weight: 700;
-  color: #64748b;
-  letter-spacing: .06em;
+  color: #172A88;
+  letter-spacing: .04em;
 }
 
 .countdown-digits {
   display: inline-flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
   font-variant-numeric: tabular-nums;
 }
 
 .countdown-digits.is-single strong {
   font-size: 1.2rem;
-  color: var(--color-sky);
+  color: #0068A8;
 }
 
 .cd-unit {
@@ -618,24 +624,24 @@ button {
 }
 
 .cd-unit strong {
-  font-size: 1.85rem;
+  font-size: 2.1rem;
   font-weight: 800;
-  color: var(--color-primary);
+  color: #0068A8;
   letter-spacing: .02em;
 }
 
 .cd-unit small {
-  margin-top: 4px;
-  font-size: .64rem;
+  margin-top: 5px;
+  font-size: 11px;
   font-weight: 700;
-  color: #64748b;
-  letter-spacing: .1em;
+  color: #172A88;
+  letter-spacing: .06em;
 }
 
 .cd-sep {
-  font-size: 1.65rem;
+  font-size: 1.85rem;
   font-weight: 800;
-  color: var(--color-primary);
+  color: #172A88;
   line-height: 1;
   margin-top: 1px;
 }
@@ -679,10 +685,9 @@ button {
   }
 
   .countdown {
-    border-left: none;
-    padding-left: 0;
-    align-items: flex-start;
-    text-align: left;
+    padding: 12px 20px;
+    align-items: center;
+    text-align: center;
   }
 }
 
@@ -691,8 +696,6 @@ button {
     grid-template-columns: 1fr;
   }
   .countdown {
-    border-top: 1px solid #e2e8f0;
-    padding-top: 12px;
     width: 100%;
     flex-direction: row;
     justify-content: space-between;
