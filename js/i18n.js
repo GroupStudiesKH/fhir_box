@@ -18,10 +18,12 @@ window.FHIR_BOX_I18N_EN = {
     "nav.brand": "Cross-Hospital FHIR Hub Cross-Tier EHR Interoperability Launch Event",
     "nav.article": "Director's Essay",
     "nav.milestones": "Milestones",
+    "nav.videos": "Event Videos",
     "nav.event": "Dec 29 Launch",
     "drawer.title": "Section Navigation",
     "drawer.articleDesc": "FHIR Box: Redefining Taiwan's EHR as a National Healthcare OS",
     "drawer.milestonesDesc": "2024–2026 Implementation Timeline",
+    "drawer.videosDesc": "2024–2026 Event Highlight Clips by Timestamp",
     "banner.dateLabel": "LAUNCH DATE",
     "banner.dateValue": "Dec 29, 2026 (Tue)",
     "banner.host": "Organizer | Department of Information Management, MOHW",
@@ -61,6 +63,15 @@ window.FHIR_BOX_I18N_EN = {
     "tl.filterAll": "All",
     "tl.filterMilestone": "Milestones Only",
     "tl.empty": "No events in this category.",
+    "videos.kicker": "03 | EVENT RECORDING ARCHIVE",
+    "videos.title": "Two-Year Journey Video Highlights",
+    "videos.lead": "Select any event from the list to jump directly to its timestamp segment and play back key moments from 2024 to 2026.",
+    "videos.nowPlaying": "Now Playing",
+    "videos.prev": "Previous",
+    "videos.next": "Next",
+    "videos.segmentLock": "Play selected segment only (auto-pause at end)",
+    "videos.listTitle": "Event Video Segments",
+    "videos.listCount": "22 Segments",
     "footer.brand": "Taiwan Health Information Standards Platform",
     "footer.tel": "Tel: +886-3-591-9291",
     "footer.addr": "Address: No. 488, Sec. 6, Zhongxiao E. Rd., Nangang Dist., Taipei 115204, Taiwan",
@@ -101,7 +112,7 @@ window.FHIR_BOX_I18N_EN = {
     {
       date: "2026.08.18",
       badge: "Milestone",
-      title: "Laying the Cornerstone of National Digital Health: Inauguration of the National Health IT Certification Lab",
+      title: "National Digital Health Interoperability & Performance Certification Lab Inauguration",
       loc: "MOHW 1F Auditorium (No. 488, Sec. 6, Zhongxiao E. Rd., Nangang Dist., Taipei)"
     },
     {
@@ -111,7 +122,7 @@ window.FHIR_BOX_I18N_EN = {
     },
     {
       date: "2026.08.05",
-      title: "National EHR Certification Lab Accreditation Guidelines Briefing",
+      title: "National Health IT Certification Lab Accreditation Guidelines Briefing — Turnkey Solution Validation",
       loc: "GIS Taipei Tech Convention Center 2F Gratitude Hall (No. 1, Sec. 3, Zhongxiao E. Rd., Da'an Dist., Taipei)"
     },
     {
@@ -157,7 +168,7 @@ window.FHIR_BOX_I18N_EN = {
     },
     {
       date: "2026.01.28",
-      title: "High-Performance Computing Center & Cross-Border Federated Learning Platform Launch",
+      title: "AI Computing Center & Cross-Border Federated Learning Platform Launch",
       loc: "Taipei Bioinnovation Park Multifunction Hall"
     },
     {
@@ -166,7 +177,7 @@ window.FHIR_BOX_I18N_EN = {
       loc: "MOHW Auditorium (No. 488, Sec. 6, Zhongxiao E. Rd., Nangang Dist., Taipei)"
     },
     {
-      date: "2025.12.23",
+      date: "2025.12.22-23",
       badge: "Milestone",
       title: "1st International FHIR Server Performance Competition Award Ceremony",
       loc: "Taipei Bioinnovation Park Multifunction Hall (2F, No. 508, Sec. 7, Zhongxiao E. Rd., Nangang Dist., Taipei)"
@@ -174,7 +185,7 @@ window.FHIR_BOX_I18N_EN = {
     {
       date: "2025.12.15",
       badge: "Milestone",
-      title: "Cross-Hospital Data Hub Achievement Showcase",
+      title: "Cross-Hospital FHIR Data Hub Achievement Showcase",
       loc: "Taipei Bioinnovation Park 2F Multifunction Hall"
     },
     {
@@ -190,12 +201,12 @@ window.FHIR_BOX_I18N_EN = {
     {
       date: "2025.10.14",
       badge: "Milestone",
-      title: "Smart Healthcare SMART App Marketplace Call for Proposals Kickoff & Workshop",
+      title: "Taiwan Top 50 SMART on FHIR Apps Call for Proposals Briefing & Workshop",
       loc: "GIS MOTC Convention Center 5F Assembly Hall"
     },
     {
       date: "2025.10.13",
-      title: "CQL International Symposium"
+      title: "1st Taiwan CQL International Symposium & Workshop"
     },
     {
       date: "2025.07.30",
@@ -242,5 +253,29 @@ window.FHIR_BOX_I18N_EN = {
       title: "2024 MOHW Cross-Hospital FHIR Data Hub Pilot Program — Call for Proposals Exchange",
       loc: "Taipei Bioinnovation Park 1F Conference Room (No. 508, Sec. 7, Zhongxiao E. Rd., Nangang Dist., Taipei)"
     }
+  ],
+  videoChapters: [
+    { title: "2024 MOHW Cross-Hospital FHIR Data Hub Pilot Program — Call for Proposals Exchange" },
+    { title: "2024 MOHW SMART on FHIR Workshop" },
+    { title: "FHIR Tooling Hands-on Training Workshop" },
+    { title: "2024 MOHW Next-Generation Digital Health Platform PAUL Co-Creation Collaboration Briefing" },
+    { title: "Taiwan Health Information Standards Platform Kickoff & One-Day FHIR Training Course" },
+    { title: "On-Site Deployment at Mackay Memorial Hospital (Taipei)" },
+    { title: "1st Taiwan CQL International Symposium & Workshop" },
+    { title: "Taiwan Top 50 SMART on FHIR Apps Call for Proposals Briefing & Workshop" },
+    { title: "RxNorm Taiwan 2025 International Symposium & Hands-on Workshop" },
+    { title: "FHIR Introduction & Proposal Briefing" },
+    { title: "Cross-Hospital FHIR Data Hub Achievement Showcase" },
+    { title: "1st International FHIR Server Performance Competition Award Ceremony" },
+    { title: "Sovereign Cloud Applications Launch Event" },
+    { title: "AI Computing Center & Cross-Border Federated Learning Platform Launch" },
+    { title: "1st Taiwan Top 50 SMART Apps Award Ceremony & SMART SUMMIT International Forum" },
+    { title: "Public-Private Partnership FHIR Vendor Certification Exchange" },
+    { title: "FHIR BOX Briefing Session" },
+    { title: "National EHR Certification Lab Accreditation Guidelines Briefing" },
+    { title: "National Health IT Certification Lab Accreditation Guidelines Briefing — Turnkey Solution Validation" },
+    { title: "National Digital Health Interoperability & Performance Certification Lab Inauguration" },
+    { title: "RxNorm Taiwan 2026 International Symposium (Highlight 1)" },
+    { title: "RxNorm Taiwan 2026 International Symposium (Highlight 2)", range: "32:05 – End", dur: "Part 2" }
   ]
 };

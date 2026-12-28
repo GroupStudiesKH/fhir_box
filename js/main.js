@@ -52,6 +52,84 @@
     };
   });
 
+  // 歷年活動紀錄影片章節節點快取
+  const videoChapterBtns = [...document.querySelectorAll(".video-chapter-btn")];
+  const videoChapters = videoChapterBtns.map((btn) => {
+    const titleEl = btn.querySelector(".vc-title");
+    const timeEl = btn.querySelector(".vc-time");
+    const durEl = btn.querySelector(".vc-dur");
+    const start = Number(btn.dataset.start);
+    const end = btn.dataset.end !== "" ? Number(btn.dataset.end) : null;
+    return {
+      index: Number(btn.dataset.chapterIndex),
+      btn,
+      titleEl,
+      timeEl,
+      durEl,
+      start,
+      end,
+      date: btn.dataset.date || "",
+      zh: {
+        title: titleEl ? titleEl.textContent : "",
+        range: btn.dataset.range || "",
+        dur: btn.dataset.dur || ""
+      }
+    };
+  });
+  let activeVideoIndex = 0;
+
+  function formatMmSs(totalSeconds) {
+    const s = Math.max(0, Math.round(totalSeconds));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+  }
+
+  function formatDurationShort(totalSeconds) {
+    const s = Math.max(0, Math.round(totalSeconds));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${String(r).padStart(2, "0")}`;
+  }
+
+  function getChapterDisplay(ch) {
+    const isEn = currentLang === "en" && EN && Array.isArray(EN.videoChapters);
+    const enItem = isEn ? EN.videoChapters[ch.index] : null;
+    return {
+      title: (enItem && enItem.title) || ch.zh.title,
+      range: (enItem && enItem.range) || ch.zh.range,
+      dur: (enItem && enItem.dur) || ch.zh.dur
+    };
+  }
+
+  function syncVideoNowPlayingUI() {
+    const ch = videoChapters[activeVideoIndex];
+    if (!ch) return;
+    const disp = getChapterDisplay(ch);
+    const dateEl = document.getElementById("videoNowDate");
+    const rangeEl = document.getElementById("videoNowRange");
+    const durEl = document.getElementById("videoNowDur");
+    const titleEl = document.getElementById("videoNowTitle");
+    const prevBtn = document.getElementById("videoPrevBtn");
+    const nextBtn = document.getElementById("videoNextBtn");
+    if (dateEl) dateEl.textContent = ch.date;
+    if (rangeEl) rangeEl.textContent = disp.range;
+    if (durEl) durEl.textContent = disp.dur;
+    if (titleEl) titleEl.textContent = disp.title;
+    if (prevBtn) prevBtn.disabled = activeVideoIndex <= 0;
+    if (nextBtn) nextBtn.disabled = activeVideoIndex >= videoChapters.length - 1;
+  }
+
+  function syncVideoChaptersLang() {
+    videoChapters.forEach((ch) => {
+      const disp = getChapterDisplay(ch);
+      if (ch.titleEl) ch.titleEl.textContent = disp.title;
+      if (ch.timeEl) ch.timeEl.textContent = disp.range;
+      if (ch.durEl) ch.durEl.textContent = disp.dur;
+    });
+    syncVideoNowPlayingUI();
+  }
+
   let currentLang = "zh-TW";
 
   // 倒數至 2026-12-29 發表會（台北時間）
@@ -139,6 +217,7 @@
     });
 
     renderCountdown();
+    syncVideoChaptersLang();
 
     if (persist) {
       try { localStorage.setItem(LANG_KEY, next); } catch (_) {}
@@ -199,4 +278,134 @@
       empty.hidden = shown > 0;
     });
   });
+
+  // 03 歷年活動紀錄影片：Vimeo 分段播放器控制
+  const vimeoIframe = document.getElementById("archiveVimeoPlayer");
+  const segmentLockInput = document.getElementById("videoSegmentLock");
+  const prevChapterBtn = document.getElementById("videoPrevBtn");
+  const nextChapterBtn = document.getElementById("videoNextBtn");
+
+  if (vimeoIframe && videoChapters.length > 0) {
+    const baseVimeoSrc = vimeoIframe.getAttribute("src") || "";
+    let vimeoPlayer = null;
+    let lockedChapterIndex = null;
+    let isSeeking = false;
+
+    function setActiveChapterUI(index, scrollIntoView) {
+      activeVideoIndex = index;
+      videoChapters.forEach((ch, idx) => {
+        const active = idx === index;
+        ch.btn.classList.toggle("is-active", active);
+        if (active) ch.btn.setAttribute("aria-current", "true");
+        else ch.btn.removeAttribute("aria-current");
+      });
+      syncVideoNowPlayingUI();
+      if (scrollIntoView) {
+        const activeBtn = videoChapters[index] && videoChapters[index].btn;
+        if (activeBtn) activeBtn.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+
+    function ensurePlayer() {
+      if (vimeoPlayer) return vimeoPlayer;
+      if (typeof window.Vimeo !== "undefined" && window.Vimeo.Player) {
+        vimeoPlayer = new window.Vimeo.Player(vimeoIframe);
+
+        // 讀取完整片長，自動補齊最後一段的精確結束時間與長度
+        vimeoPlayer.getDuration().then((duration) => {
+          const last = videoChapters[videoChapters.length - 1];
+          if (last && duration > last.start) {
+            last.end = Math.floor(duration);
+            const rangeText = `${formatMmSs(last.start)} – ${formatMmSs(duration)}`;
+            const durText = formatDurationShort(duration - last.start);
+            last.zh.range = rangeText;
+            last.zh.dur = durText;
+            if (EN && Array.isArray(EN.videoChapters) && EN.videoChapters[last.index]) {
+              EN.videoChapters[last.index].range = rangeText;
+              EN.videoChapters[last.index].dur = durText;
+            }
+            syncVideoChaptersLang();
+          }
+        }).catch(() => {});
+
+        vimeoPlayer.on("timeupdate", (data) => {
+          if (isSeeking || typeof data.seconds !== "number") return;
+          const sec = data.seconds;
+
+          // 若開啟單段播放鎖定，抵達該區段結束時間即自動暫停
+          if (
+            segmentLockInput &&
+            segmentLockInput.checked &&
+            lockedChapterIndex !== null
+          ) {
+            const lockedCh = videoChapters[lockedChapterIndex];
+            if (lockedCh && lockedCh.end !== null && sec >= lockedCh.end - 0.15) {
+              lockedChapterIndex = null;
+              vimeoPlayer.pause().catch(() => {});
+              return;
+            }
+          }
+
+          // 連續播放或使用者自行拖拉進度條時，即時同步目前章節高亮
+          let matched = 0;
+          for (let i = 0; i < videoChapters.length; i++) {
+            if (sec >= videoChapters[i].start - 0.2) matched = i;
+            else break;
+          }
+          if (matched !== activeVideoIndex) {
+            setActiveChapterUI(matched, false);
+          }
+        });
+      }
+      return vimeoPlayer;
+    }
+
+    function playChapter(index, scrollIntoView) {
+      if (index < 0 || index >= videoChapters.length) return;
+      const ch = videoChapters[index];
+      setActiveChapterUI(index, scrollIntoView);
+      lockedChapterIndex = segmentLockInput && segmentLockInput.checked ? index : null;
+
+      const player = ensurePlayer();
+      if (player) {
+        isSeeking = true;
+        player
+          .setCurrentTime(ch.start)
+          .then(() => {
+            isSeeking = false;
+            return player.play();
+          })
+          .catch(() => {
+            isSeeking = false;
+          });
+      } else if (baseVimeoSrc) {
+        // 離線或 SDK 尚未載入時，退回以 Vimeo URL hash 時間戳跳轉
+        const sep = baseVimeoSrc.includes("?") ? "&" : "?";
+        vimeoIframe.src = `${baseVimeoSrc}${sep}autoplay=1#t=${ch.start}s`;
+      }
+    }
+
+    videoChapters.forEach((ch) => {
+      ch.btn.addEventListener("click", () => playChapter(ch.index, false));
+    });
+
+    if (prevChapterBtn) {
+      prevChapterBtn.addEventListener("click", () => {
+        if (activeVideoIndex > 0) playChapter(activeVideoIndex - 1, true);
+      });
+    }
+    if (nextChapterBtn) {
+      nextChapterBtn.addEventListener("click", () => {
+        if (activeVideoIndex < videoChapters.length - 1) playChapter(activeVideoIndex + 1, true);
+      });
+    }
+    if (segmentLockInput) {
+      segmentLockInput.addEventListener("change", () => {
+        lockedChapterIndex = segmentLockInput.checked ? activeVideoIndex : null;
+      });
+    }
+
+    setActiveChapterUI(0, false);
+    ensurePlayer();
+  }
 })();
