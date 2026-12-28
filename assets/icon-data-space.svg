@@ -1,0 +1,19 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 2L60 16L32 30L4 16L32 2Z" fill="url(#paint0_linear_22_436)"/>
+<path d="M4 25L32 39L60 25V33L32 47L4 33V25Z" fill="url(#paint1_linear_22_436)"/>
+<path d="M4 41L32 55L60 41V49L32 63L4 49V41Z" fill="url(#paint2_linear_22_436)"/>
+<defs>
+<linearGradient id="paint0_linear_22_436" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+<stop stop-color="#59C3E1"/>
+<stop offset="1" stop-color="#1A5FC0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_22_436" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+<stop stop-color="#59C3E1"/>
+<stop offset="1" stop-color="#1A5FC0"/>
+</linearGradient>
+<linearGradient id="paint2_linear_22_436" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+<stop stop-color="#59C3E1"/>
+<stop offset="1" stop-color="#1A5FC0"/>
+</linearGradient>
+</defs>
+</svg>
