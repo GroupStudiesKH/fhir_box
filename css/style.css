@@ -904,15 +904,15 @@ button {
 }
 
 .essay-deco-left {
-  width: 240px;
-  top: 60px;
-  left: -90px;
+  width: 280px;
+  bottom: 40px;
+  left: -110px;
 }
 
 .essay-deco-right {
-  width: 280px;
-  bottom: 40px;
-  right: -110px;
+  width: 240px;
+  top: 40px;
+  right: -90px;
   transform: scaleX(-1);
 }
 
