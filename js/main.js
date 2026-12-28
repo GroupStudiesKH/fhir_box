@@ -1,4 +1,4 @@
-// FHIR Box 12/29 活動頁面（支援繁體中文 / English 切換）
+// FHIR Box 12/29 活動頁面（支援繁體中文 / English 切換 + Vimeo 分段控制）
 (function () {
   const LANG_KEY = "fhirbox_lang";
   const EN = window.FHIR_BOX_I18N_EN || null;
@@ -31,27 +31,6 @@
     zh: el.getAttribute("alt") || ""
   }));
 
-  const tlItems = [...document.querySelectorAll(".tl-item")];
-  const tlNodes = tlItems.map((item) => {
-    const timeEl = item.querySelector("time");
-    const badgeEl = item.querySelector(".tl-badge");
-    const titleEl = item.querySelector("h3");
-    const locEl = item.querySelector(".tl-loc");
-    return {
-      index: Number(item.dataset.index),
-      timeEl,
-      badgeEl,
-      titleEl,
-      locEl,
-      zh: {
-        date: timeEl ? timeEl.textContent : "",
-        badge: badgeEl ? badgeEl.textContent : "",
-        title: titleEl ? titleEl.textContent : "",
-        loc: locEl ? locEl.textContent : ""
-      }
-    };
-  });
-
   // 歷年活動紀錄影片章節節點快取
   const videoChapterBtns = [...document.querySelectorAll(".video-chapter-btn")];
   const videoChapters = videoChapterBtns.map((btn) => {
@@ -76,7 +55,13 @@
       }
     };
   });
+
+  let currentLang = "zh-TW";
   let activeVideoIndex = 0;
+
+  function pad2(n) {
+    return String(Math.max(0, Math.floor(n))).padStart(2, "0");
+  }
 
   function formatMmSs(totalSeconds) {
     const s = Math.max(0, Math.round(totalSeconds));
@@ -130,39 +115,61 @@
     syncVideoNowPlayingUI();
   }
 
-  let currentLang = "zh-TW";
-
-  // 倒數至 2026-12-29 發表會（台北時間）
-  const countdownValue = document.getElementById("countdownValue");
+  // 倒數至 2026-12-29 09:30 發表會（台北時間）
   const countdownLabel = document.querySelector(".countdown-label");
-  const target = new Date("2026-12-29T00:00:00+08:00");
+  const countdownDigits = document.getElementById("countdownDigits");
+  const countdownPrimary = document.getElementById("countdownPrimary");
+  const countdownPrimaryUnit = document.getElementById("countdownPrimaryUnit");
+  const countdownColon = document.getElementById("countdownColon");
+  const countdownSecondaryWrap = document.getElementById("countdownSecondaryWrap");
+  const countdownSecondary = document.getElementById("countdownSecondary");
+  const countdownSecondaryUnit = document.getElementById("countdownSecondaryUnit");
+
+  const target = new Date("2026-12-29T09:30:00+08:00");
   const targetEnd = new Date("2026-12-30T00:00:00+08:00");
 
   function renderCountdown() {
-    if (!countdownValue || !countdownLabel) return;
+    if (!countdownLabel || !countdownPrimary) return;
     const isEn = currentLang === "en" && EN;
     const now = new Date();
     const diff = target - now;
+
     if (diff <= 0) {
       const isToday = now < targetEnd;
+      if (countdownDigits) countdownDigits.classList.add("is-single");
+      if (countdownColon) countdownColon.hidden = true;
+      if (countdownSecondaryWrap) countdownSecondaryWrap.hidden = true;
+      if (countdownPrimaryUnit) countdownPrimaryUnit.hidden = true;
       if (isEn) {
         countdownLabel.textContent = isToday ? EN.countdown.todayLabel : EN.countdown.endedLabel;
-        countdownValue.textContent = isToday ? EN.countdown.todayValue : EN.countdown.endedValue;
+        countdownPrimary.textContent = isToday ? EN.countdown.todayValue : EN.countdown.endedValue;
       } else {
         countdownLabel.textContent = isToday ? "發表會" : "發表會已圓滿舉行";
-        countdownValue.textContent = isToday ? "今天登場" : "2026.12.29";
+        countdownPrimary.textContent = isToday ? "今天登場" : "2026.12.29";
       }
       return;
     }
+
+    if (countdownDigits) countdownDigits.classList.remove("is-single");
+    if (countdownColon) countdownColon.hidden = false;
+    if (countdownSecondaryWrap) countdownSecondaryWrap.hidden = false;
+    if (countdownPrimaryUnit) countdownPrimaryUnit.hidden = false;
+
     const d = Math.floor(diff / 86400000);
     const h = Math.floor(diff / 3600000) % 24;
     const m = Math.floor(diff / 60000) % 60;
-    if (isEn) {
-      countdownLabel.textContent = EN.countdown.beforeLabel;
-      countdownValue.textContent = d > 0 ? EN.countdown.daysHours(d, h) : EN.countdown.hoursMins(h, m);
+
+    countdownLabel.textContent = isEn ? EN.countdown.beforeLabel : "距離發表會";
+    if (d > 0) {
+      countdownPrimary.textContent = pad2(d);
+      if (countdownPrimaryUnit) countdownPrimaryUnit.textContent = isEn ? EN.countdown.daysUnit : "DAYS";
+      if (countdownSecondary) countdownSecondary.textContent = pad2(h);
+      if (countdownSecondaryUnit) countdownSecondaryUnit.textContent = isEn ? EN.countdown.hoursUnit : "HOURS";
     } else {
-      countdownLabel.textContent = "距離發表會";
-      countdownValue.textContent = d > 0 ? `${d} 天 ${h} 小時` : `${h} 小時 ${m} 分`;
+      countdownPrimary.textContent = pad2(h);
+      if (countdownPrimaryUnit) countdownPrimaryUnit.textContent = isEn ? EN.countdown.hoursUnit : "HOURS";
+      if (countdownSecondary) countdownSecondary.textContent = pad2(m);
+      if (countdownSecondaryUnit) countdownSecondaryUnit.textContent = isEn ? EN.countdown.minutesUnit : "MINUTES";
     }
   }
 
@@ -186,14 +193,6 @@
       altNodes.forEach(({ el, key, zh }) => {
         el.setAttribute("alt", EN.alt[key] ?? zh);
       });
-      tlNodes.forEach((node) => {
-        const item = EN.timeline[node.index];
-        if (!item) return;
-        if (node.timeEl && item.date) node.timeEl.textContent = item.date;
-        if (node.badgeEl && item.badge) node.badgeEl.textContent = item.badge;
-        if (node.titleEl && item.title) node.titleEl.textContent = item.title;
-        if (node.locEl && item.loc) node.locEl.textContent = item.loc;
-      });
     } else {
       document.title = defaultMeta.title;
       if (metaDesc) metaDesc.setAttribute("content", defaultMeta.description);
@@ -201,12 +200,6 @@
       htmlNodes.forEach(({ el, zh }) => { el.innerHTML = zh; });
       ariaNodes.forEach(({ el, zh }) => { el.setAttribute("aria-label", zh); });
       altNodes.forEach(({ el, zh }) => { el.setAttribute("alt", zh); });
-      tlNodes.forEach((node) => {
-        if (node.timeEl) node.timeEl.textContent = node.zh.date;
-        if (node.badgeEl) node.badgeEl.textContent = node.zh.badge;
-        if (node.titleEl) node.titleEl.textContent = node.zh.title;
-        if (node.locEl) node.locEl.textContent = node.zh.loc;
-      });
     }
 
     document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
@@ -252,35 +245,19 @@
   const overlay = document.getElementById("mobileDrawerOverlay");
   const closeBtn = document.getElementById("mobileDrawerClose");
   function setDrawer(open) {
+    if (!overlay || !toggle) return;
     overlay.classList.toggle("active", open);
     toggle.classList.toggle("is-active", open);
     toggle.setAttribute("aria-expanded", String(open));
   }
-  toggle.addEventListener("click", () => setDrawer(!overlay.classList.contains("active")));
-  closeBtn.addEventListener("click", () => setDrawer(false));
-  overlay.addEventListener("click", (e) => { if (e.target === overlay) setDrawer(false); });
-  overlay.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
-
-  // 大事紀篩選（預設顯示 2026）
-  const empty = document.getElementById("tlEmpty");
-  const tlFilterBtns = [...document.querySelectorAll(".tl-filter")];
-  function applyTimelineFilter(f) {
-    tlFilterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === f));
-    let shown = 0;
-    tlItems.forEach((item) => {
-      const ok = f === "all" || item.dataset.year === f ||
-        (f === "milestone" && item.dataset.milestone === "1");
-      item.hidden = !ok;
-      if (ok) shown++;
-    });
-    if (empty) empty.hidden = shown > 0;
+  if (toggle && overlay && closeBtn) {
+    toggle.addEventListener("click", () => setDrawer(!overlay.classList.contains("active")));
+    closeBtn.addEventListener("click", () => setDrawer(false));
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) setDrawer(false); });
+    overlay.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
   }
-  tlFilterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => applyTimelineFilter(btn.dataset.filter));
-  });
-  applyTimelineFilter("2026");
 
-  // 03 歷年活動紀錄影片：Vimeo 分段播放器控制
+  // 歷年活動紀錄影片：Vimeo 分段播放器控制
   const vimeoIframe = document.getElementById("archiveVimeoPlayer");
   const segmentLockInput = document.getElementById("videoSegmentLock");
   const prevChapterBtn = document.getElementById("videoPrevBtn");
@@ -417,7 +394,6 @@
           })
           .catch(() => {
             if (reqId !== playRequestId) return;
-            // 若瀏覽器政策阻擋未靜音自動播放，改以靜音啟動並跳轉至該區段
             player
               .setMuted(true)
               .then(() => player.setCurrentTime(ch.start))
@@ -431,7 +407,6 @@
               });
           });
       } else if (baseVimeoSrc) {
-        // 離線或 SDK 尚未載入時，退回以 Vimeo URL hash 時間戳跳轉並自動播放
         const sep = baseVimeoSrc.includes("?") ? "&" : "?";
         vimeoIframe.src = `${baseVimeoSrc}${sep}autoplay=1#t=${ch.start}s`;
       }
