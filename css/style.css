@@ -899,21 +899,23 @@ button {
 .essay-deco {
   position: absolute;
   pointer-events: none;
-  opacity: .22;
+  height: 1131px;
+  width: auto;
+  max-width: none;
+  opacity: .32;
   user-select: none;
 }
 
 .essay-deco-left {
-  width: 280px;
-  bottom: 40px;
-  left: -110px;
+  bottom: -160px;
+  left: 0;
+  transform: translateX(-50%);
 }
 
 .essay-deco-right {
-  width: 240px;
-  top: 40px;
-  right: -90px;
-  transform: scaleX(-1);
+  top: -160px;
+  right: 0;
+  transform: translateX(50%) scaleX(-1);
 }
 
 .quotes-container {
@@ -1169,6 +1171,9 @@ html[lang="en"] .essay-intro-text p {
 
 @media (max-width: 860px) {
   .quotes-section { padding: 3rem 1rem 3.5rem; }
+  .essay-deco { height: 480px; opacity: .18; }
+  .essay-deco-left { bottom: -80px; }
+  .essay-deco-right { top: -80px; }
   .quotes-title { font-size: 1.48rem; margin-bottom: 2rem; }
   .essay-intro-grid { grid-template-columns: 1fr; gap: 22px; }
   .eco-grid { grid-template-columns: 1fr; }
