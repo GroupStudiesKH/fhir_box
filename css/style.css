@@ -110,7 +110,12 @@ html[lang="en"] .quote-html p{text-align:left}
 .quote-html strong{color:#60a5fa}
 .pull-quote{border-left:4px solid #38bdf8;background:rgba(56,189,248,.1);padding:18px 22px;border-radius:0 12px 12px 0;font-size:1.12rem}
 .eco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0}
-.eco-card{background:rgba(255,255,255,.06);border:1px solid rgba(147,197,253,.35);border-radius:16px;padding:22px}
+.eco-card{display:block;background:rgba(255,255,255,.06);border:1px solid rgba(147,197,253,.35);border-radius:16px;padding:22px;transition:transform .2s,border-color .2s,background-color .2s,box-shadow .2s}
+.eco-card:hover{transform:translateY(-3px);border-color:#38bdf8;background:rgba(56,189,248,.12);box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.eco-card:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
+.eco-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.eco-ext{font-size:1rem;font-weight:800;color:#7dd3fc;transition:transform .2s}
+.eco-card:hover .eco-ext{transform:translate(2px,-2px);color:#fff}
 .eco-num{font-size:12px;font-weight:800;letter-spacing:.2em;color:#7dd3fc}
 .eco-card h3{color:#fff;font-size:1.2rem;margin:8px 0 2px}
 .eco-en{color:#93c5fd!important;font-size:.85rem;margin-bottom:.7rem!important;text-align:left!important}
@@ -163,8 +168,11 @@ html[lang="en"] .quote-html p{text-align:left}
   .tl-item.is-milestone .tl-dot,.tl-item.is-milestone:nth-child(even) .tl-dot{left:0}
 }
 
-/* 03 歷年活動紀錄影片 */
+/* 01 歷年活動紀錄影片 */
 .video-archive-section{padding:4.5rem 1.25rem;background:linear-gradient(135deg,#022154 0%,#061838 55%,#010d24 100%);color:#f1f5f9}
+.video-archive-section .stats-row div{background:rgba(15,23,42,.58);border:1px solid rgba(147,197,253,.28);border-top:4px solid #38bdf8}
+.video-archive-section .stats-row strong{color:#fff}
+.video-archive-section .stats-row span{color:#cbd5e1}
 .video-archive-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.95fr);gap:24px;align-items:start}
 .video-player-col{position:sticky;top:88px}
 .video-player-shell{background:rgba(15,23,42,.68);border:1px solid rgba(147,197,253,.28);border-radius:18px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.35)}
