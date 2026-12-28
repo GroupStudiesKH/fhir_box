@@ -1198,13 +1198,26 @@ html[lang="en"] .essay-intro-text p {
    03 歷年活動紀錄影片（深海藍區塊，對齊預覽圖細節）
 =========================== */
 .video-archive-section {
+  position: relative;
+  overflow: hidden;
   padding: 5rem 1.25rem 5.5rem;
-  background-color: #1c4487;
-  background-image: url("../assets/bg-blue-abstract.webp");
-  background-position: center;
-  background-size: cover;
+  background-color: #0d3373;
+  background-image:
+    url("../assets/video-bg-stripe.png"),
+    url("../assets/video-bg-glow.png"),
+    url("../assets/video-bg-triangle.png"),
+    linear-gradient(180deg, #103b82 0%, #0a285e 100%);
+  background-position:
+    left top,
+    right top,
+    left bottom,
+    center;
+  background-size:
+    auto 100%,
+    auto 100%,
+    auto 54.3%,
+    100% 100%;
   background-repeat: no-repeat;
-  background-blend-mode: multiply;
   color: #f1f5f9;
 }
 
