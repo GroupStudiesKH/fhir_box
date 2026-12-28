@@ -474,9 +474,11 @@ button {
 }
 
 .hero-title {
-  font-size: clamp(2rem, 3.6vw, 2.95rem);
-  font-weight: 800;
-  line-height: 1.24;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 54px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 135%;
   letter-spacing: .03em;
   color: #fff;
   margin-bottom: 18px;
@@ -654,6 +656,10 @@ button {
 }
 
 @media (max-width: 960px) {
+  .hero-title {
+    font-size: clamp(1.9rem, 6.5vw, 2.6rem);
+  }
+
   .hero-container {
     min-height: auto;
     padding: 28px 20px 24px;
