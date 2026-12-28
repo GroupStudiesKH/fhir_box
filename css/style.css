@@ -387,20 +387,19 @@ button {
 
 .hero-container {
   position: relative;
-  max-width: 1120px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 36px 24px 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
-  align-items: end;
-  gap: 16px;
-  min-height: 520px;
+  padding: 48px 24px 36px;
+  display: flex;
+  align-items: center;
+  min-height: 640px;
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  padding-bottom: 24px;
+  max-width: 650px;
+  width: 100%;
 }
 
 .hero-org-bar {
@@ -523,32 +522,32 @@ button {
 }
 
 .hero-map-col {
-  position: relative;
+  position: absolute;
+  top: -28px;
+  right: 12px;
   z-index: 1;
+  pointer-events: none;
   display: flex;
   justify-content: flex-end;
-  align-items: flex-end;
-  align-self: stretch;
+  align-items: flex-start;
 }
 
 .hero-map-img {
-  height: 100%;
-  max-height: 540px;
+  height: clamp(720px, 58vw, 860px);
   width: auto;
+  max-width: none;
   object-fit: contain;
-  object-position: bottom right;
-  margin-right: -12px;
 }
 
-/* 白色活動資訊列 */
+/* 活動資訊列（白至淺藍漸層） */
 .event-strip {
-  background: #fff;
-  border-bottom: 1px solid #e2e8f0;
+  background: linear-gradient(180deg, #FFFFFF 0%, #DCF3F9 100%);
+  border-bottom: 1px solid #cde8f2;
   color: var(--color-ink);
 }
 
 .event-strip-inner {
-  max-width: 1120px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 20px 24px;
   display: grid;
@@ -566,13 +565,13 @@ button {
 .event-info-label {
   font-size: .78rem;
   font-weight: 600;
-  color: #64748b;
+  color: #0068A8;
 }
 
 .event-info-value {
   font-size: 1.15rem;
   font-weight: 800;
-  color: var(--color-ink);
+  color: #0068A8;
   line-height: 1.35;
 }
 
@@ -650,26 +649,22 @@ button {
 
 @media (max-width: 960px) {
   .hero-container {
-    grid-template-columns: 1fr;
     min-height: auto;
     padding: 28px 20px 24px;
   }
 
   .hero-content {
-    padding-bottom: 0;
+    max-width: 100%;
   }
 
   .hero-map-col {
-    position: absolute;
-    inset: 0 0 0 auto;
-    width: 55%;
+    top: -12px;
+    right: -36px;
     opacity: .24;
-    pointer-events: none;
   }
 
   .hero-map-img {
-    max-height: 100%;
-    margin-right: 0;
+    height: 520px;
   }
 
   .hero-hardware-wrap {
