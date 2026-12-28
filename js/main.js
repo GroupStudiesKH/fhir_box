@@ -292,6 +292,7 @@
     let lockedChapterIndex = null;
     let isSeeking = false;
     let seekGuardTimer = null;
+    let playRequestId = 0;
 
     function setActiveChapterUI(index, scrollIntoView) {
       activeVideoIndex = index;
@@ -379,6 +380,8 @@
     function playChapter(index, scrollIntoView) {
       if (index < 0 || index >= videoChapters.length) return;
       const ch = videoChapters[index];
+      const reqId = ++playRequestId;
+
       setActiveChapterUI(index, scrollIntoView);
       lockedChapterIndex = segmentLockInput && segmentLockInput.checked ? index : null;
 
@@ -386,20 +389,34 @@
       if (player) {
         isSeeking = true;
         clearTimeout(seekGuardTimer);
-        seekGuardTimer = setTimeout(() => { isSeeking = false; }, 1500);
+        seekGuardTimer = setTimeout(() => {
+          if (reqId === playRequestId) isSeeking = false;
+        }, 1500);
 
+        // 1. 即刻暫停播放 -> 2. 切換時間點到該區段 -> 3. 再開始播放
         player
           .ready()
           .then(() => {
+            if (reqId !== playRequestId) return;
             disableCaptions(player);
+            return player.pause().catch(() => {});
+          })
+          .then(() => {
+            if (reqId !== playRequestId) return;
             return player.setCurrentTime(ch.start);
           })
-          .then(() => player.play())
           .then(() => {
-            isSeeking = false;
-            clearTimeout(seekGuardTimer);
+            if (reqId !== playRequestId) return;
+            return player.play();
+          })
+          .then(() => {
+            if (reqId === playRequestId) {
+              isSeeking = false;
+              clearTimeout(seekGuardTimer);
+            }
           })
           .catch(() => {
+            if (reqId !== playRequestId) return;
             // 若瀏覽器政策阻擋未靜音自動播放，改以靜音啟動並跳轉至該區段
             player
               .setMuted(true)
@@ -407,8 +424,10 @@
               .then(() => player.play())
               .catch(() => {})
               .finally(() => {
-                isSeeking = false;
-                clearTimeout(seekGuardTimer);
+                if (reqId === playRequestId) {
+                  isSeeking = false;
+                  clearTimeout(seekGuardTimer);
+                }
               });
           });
       } else if (baseVimeoSrc) {
