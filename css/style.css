@@ -530,7 +530,7 @@ button {
 }
 
 .hero-hardware-wrap {
-  margin-top: -44px;
+  margin-top: 24px;
   max-width: none;
 }
 
@@ -539,9 +539,9 @@ button {
 }
 
 .hero-hardware-img {
-  height: 367px;
-  width: auto;
-  max-width: none;
+  width: clamp(320px, 28vw, 400px);
+  height: auto;
+  max-width: 100%;
   filter: drop-shadow(0 20px 30px rgba(3, 18, 52, .45));
 }
 
@@ -803,7 +803,7 @@ button {
   }
 
   .hero-hardware-wrap {
-    margin: 8px 0 0;
+    margin: 18px 0 0;
     max-width: 58%;
   }
 
@@ -827,7 +827,7 @@ button {
 
   .hero-countdown-slot {
     display: block;
-    margin-top: clamp(64px, 18vw, 104px);
+    margin-top: clamp(96px, 26vw, 140px);
   }
 
   .hero-countdown-slot .countdown {
