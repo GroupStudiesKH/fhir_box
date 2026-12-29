@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=3.0.21">
+  <link rel="stylesheet" href="css/style.css?v=3.0.22">
 </head>
 
 <body>
@@ -273,7 +273,7 @@
         <p class="eco-lead" data-i18n-html="article.p3">衛福部進一步將這個資料中台定位為全功能的國家級醫療作業系統，<br class="desktop-br">而不只是單純的資料轉換工具，並以此發展三大生態系：</p>
 
         <div class="eco-grid">
-          <a href="https://thds.mohw.gov.tw/" target="_blank" rel="noopener noreferrer" class="eco-card">
+          <article class="eco-card">
             <div class="eco-card-top">
               <span class="eco-icon" aria-hidden="true">
                 <img src="assets/icon-data-space.svg" alt="" width="44" height="44">
@@ -282,16 +282,36 @@
             </div>
             <h3 data-i18n="article.eco1.title">台灣健康資料空間</h3>
             <p class="eco-desc" data-i18n="article.eco1.desc">成為全國醫療資料交換樞紐，累積高品質、高結構化資料，提供國家智慧醫療發展所需的數據引擎。</p>
-            <span class="eco-visit">
-              <span data-i18n="article.visitSite">前往網站</span>
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                <path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </a>
+            <div class="eco-menu-wrap">
+              <button type="button" class="eco-menu-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="ecoMenu-thds">
+                <span data-i18n="article.menuTrigger">了解更多</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <ul class="eco-menu" id="ecoMenu-thds" role="menu" hidden>
+                <li role="none">
+                  <button type="button" class="eco-menu-item" role="menuitem" data-eco-video="thds">
+                    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                      <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+                      <path d="M6.5 5.4l4.2 2.6-4.2 2.6V5.4z" fill="currentColor" />
+                    </svg>
+                    <span data-i18n="article.watchVideo">介紹影片</span>
+                  </button>
+                </li>
+                <li role="none">
+                  <a href="https://thds.mohw.gov.tw/" target="_blank" rel="noopener noreferrer" class="eco-menu-item" role="menuitem">
+                    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                      <path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span data-i18n="article.visitSite">跳轉網站</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </article>
 
-          <a href="https://thrs.mohw.gov.tw/" target="_blank" rel="noopener noreferrer" class="eco-card">
+          <article class="eco-card">
             <div class="eco-card-top">
               <span class="eco-icon" aria-hidden="true">
                 <img src="assets/icon-rule-space.svg" alt="" width="44" height="44">
@@ -300,16 +320,36 @@
             </div>
             <h3 data-i18n="article.eco2.title">台灣健康規則空間</h3>
             <p class="eco-desc" data-i18n="article.eco2.desc">運用 CQL 將政府與醫療機構的行政申報及公共衛生規則程式化，提升全國行政效率。</p>
-            <span class="eco-visit">
-              <span data-i18n="article.visitSite">前往網站</span>
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                <path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </a>
+            <div class="eco-menu-wrap">
+              <button type="button" class="eco-menu-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="ecoMenu-thrs">
+                <span data-i18n="article.menuTrigger">了解更多</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <ul class="eco-menu" id="ecoMenu-thrs" role="menu" hidden>
+                <li role="none">
+                  <button type="button" class="eco-menu-item" role="menuitem" data-eco-video="thrs">
+                    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                      <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+                      <path d="M6.5 5.4l4.2 2.6-4.2 2.6V5.4z" fill="currentColor" />
+                    </svg>
+                    <span data-i18n="article.watchVideo">介紹影片</span>
+                  </button>
+                </li>
+                <li role="none">
+                  <a href="https://thrs.mohw.gov.tw/" target="_blank" rel="noopener noreferrer" class="eco-menu-item" role="menuitem">
+                    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                      <path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span data-i18n="article.visitSite">跳轉網站</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </article>
 
-          <a href="https://thas.mohw.gov.tw/" target="_blank" rel="noopener noreferrer" class="eco-card">
+          <article class="eco-card">
             <div class="eco-card-top">
               <span class="eco-icon" aria-hidden="true">
                 <img src="assets/icon-app-space.svg" alt="" width="44" height="44">
@@ -318,14 +358,34 @@
             </div>
             <h3 data-i18n="article.eco3.title">台灣健康應用空間</h3>
             <p class="eco-desc" data-i18n="article.eco3.desc">建立國家級醫療應用程式市集，讓醫院共享應用、分工合作，避免重複開發，形成完整的醫療應用生態系。</p>
-            <span class="eco-visit">
-              <span data-i18n="article.visitSite">前往網站</span>
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                <path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </a>
+            <div class="eco-menu-wrap">
+              <button type="button" class="eco-menu-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="ecoMenu-thas">
+                <span data-i18n="article.menuTrigger">了解更多</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <ul class="eco-menu" id="ecoMenu-thas" role="menu" hidden>
+                <li role="none">
+                  <button type="button" class="eco-menu-item" role="menuitem" data-eco-video="thas">
+                    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                      <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+                      <path d="M6.5 5.4l4.2 2.6-4.2 2.6V5.4z" fill="currentColor" />
+                    </svg>
+                    <span data-i18n="article.watchVideo">介紹影片</span>
+                  </button>
+                </li>
+                <li role="none">
+                  <a href="https://thas.mohw.gov.tw/" target="_blank" rel="noopener noreferrer" class="eco-menu-item" role="menuitem">
+                    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                      <path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span data-i18n="article.visitSite">跳轉網站</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </article>
         </div>
 
         <div class="essay-after">
@@ -569,9 +629,28 @@
       </div>
     </footer>
   </div>
+  <dialog id="ecoVideoModal" class="eco-video-modal" closedby="any" aria-labelledby="ecoVideoModalTitle">
+    <div class="eco-modal-shell">
+      <div class="eco-modal-header">
+        <h1 class="eco-modal-title" id="ecoVideoModalTitle"></h1>
+        <form method="dialog">
+          <button type="submit" class="eco-modal-close" aria-label="關閉影片視窗" data-i18n-aria="article.modalCloseAria" autofocus>&times;</button>
+        </form>
+      </div>
+      <div class="eco-modal-video-wrap" id="ecoModalVideoWrap">
+        <iframe id="ecoModalIframe"
+          src="about:blank"
+          frameborder="0"
+          allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          title=""></iframe>
+      </div>
+    </div>
+  </dialog>
+
   <script src="https://player.vimeo.com/api/player.js"></script>
-  <script src="js/i18n.js?v=3.0.1"></script>
-  <script src="js/main.js?v=3.0.2"></script>
+  <script src="js/i18n.js?v=3.0.2"></script>
+  <script src="js/main.js?v=3.0.3"></script>
 </body>
 
 </html>

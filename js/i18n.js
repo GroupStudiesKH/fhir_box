@@ -62,6 +62,8 @@ window.FHIR_BOX_I18N_EN = {
     "article.eco2.desc": "Uses Clinical Quality Language (CQL) to codify government and hospital administrative claims and public health rules, elevating nationwide administrative efficiency.",
     "article.eco3.title": "Taiwan Health App Space",
     "article.eco3.desc": "Establishes a national healthcare app marketplace so hospitals can share applications, divide development efforts, avoid duplication, and build a thriving medical app ecosystem.",
+    "article.menuTrigger": "Explore",
+    "article.watchVideo": "Intro Video",
     "article.visitSite": "Visit Website",
     "article.p4": "In addition, the architecture pairs with purpose-built high-performance computing infrastructure to accelerate data processing and smart healthcare deployment.",
     "article.callout": "FHIR Box is therefore more than a data exchange platform—it is a national operating system redefining Taiwan's EHR landscape.",
@@ -98,7 +100,8 @@ window.FHIR_BOX_I18N_EN = {
     "nav.menuToggleAria": "Toggle navigation menu",
     "nav.quickAria": "Mobile quick navigation",
     "drawer.closeAria": "Close menu",
-    "article.roadmapAria": "Implementation roadmap"
+    "article.roadmapAria": "Implementation roadmap",
+    "article.modalCloseAria": "Close video modal"
   },
   alt: {
     "hero.mohwAlt": "Ministry of Health and Welfare Emblem",

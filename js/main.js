@@ -240,6 +240,123 @@
   applyLang(initialLang, false);
   setInterval(renderCountdown, 60000);
 
+  // 三大生態系卡片選單與介紹影片 Modal
+  const ecoVideos = {
+    thrs: {
+      src: "https://player.vimeo.com/video/1258462421?h=934bddbcb9&autopause=0&player_id=0&app_id=58479",
+      ratio: "16/9",
+      titleZh: "台灣健康規則空間（THRS）介紹影片",
+      titleEn: "TW Health Rule Space (THRS) Intro Video",
+      iframeTitle: "THRS"
+    },
+    thas: {
+      src: "https://player.vimeo.com/video/1258462412?h=d505a64975&autopause=0&player_id=0&app_id=58479",
+      ratio: "16/9",
+      titleZh: "台灣健康應用空間（THAS）介紹影片",
+      titleEn: "TW Health App Space (THAS) Intro Video",
+      iframeTitle: "THAS"
+    },
+    thds: {
+      src: "https://player.vimeo.com/video/1258463344?h=d6ab6b02cd&autopause=0&player_id=0&app_id=58479",
+      ratio: "4/3",
+      titleZh: "台灣健康資料空間（THDS）介紹影片",
+      titleEn: "TW Health Data Space (THDS) Intro Video",
+      iframeTitle: "THDS已馬賽克"
+    }
+  };
+
+  const ecoMenuWraps = Array.from(document.querySelectorAll(".eco-menu-wrap"));
+  const ecoModal = document.getElementById("ecoVideoModal");
+  const ecoModalTitle = document.getElementById("ecoVideoModalTitle");
+  const ecoModalVideoWrap = document.getElementById("ecoModalVideoWrap");
+  const ecoModalIframe = document.getElementById("ecoModalIframe");
+
+  function closeAllEcoMenus(restoreFocusTrigger) {
+    ecoMenuWraps.forEach((wrap) => {
+      const trigger = wrap.querySelector(".eco-menu-trigger");
+      const menu = wrap.querySelector(".eco-menu");
+      const card = wrap.closest(".eco-card");
+      const wasOpen = trigger && trigger.getAttribute("aria-expanded") === "true";
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+      if (menu) menu.hidden = true;
+      if (card) card.classList.remove("is-menu-open");
+      if (restoreFocusTrigger && wasOpen && trigger) trigger.focus();
+    });
+  }
+
+  ecoMenuWraps.forEach((wrap) => {
+    const trigger = wrap.querySelector(".eco-menu-trigger");
+    const menu = wrap.querySelector(".eco-menu");
+    const card = wrap.closest(".eco-card");
+    if (!trigger || !menu) return;
+
+    trigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = trigger.getAttribute("aria-expanded") !== "true";
+      closeAllEcoMenus(false);
+      if (willOpen) {
+        trigger.setAttribute("aria-expanded", "true");
+        menu.hidden = false;
+        if (card) card.classList.add("is-menu-open");
+      }
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".eco-menu-wrap")) {
+      closeAllEcoMenus(false);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeAllEcoMenus(true);
+    }
+  });
+
+  document.querySelectorAll("[data-eco-video]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-eco-video");
+      const cfg = ecoVideos[key];
+      closeAllEcoMenus(false);
+      if (!cfg || !ecoModal || !ecoModalIframe) return;
+
+      if (ecoModalTitle) {
+        ecoModalTitle.textContent = currentLang === "en" ? cfg.titleEn : cfg.titleZh;
+      }
+      if (ecoModalVideoWrap) {
+        ecoModalVideoWrap.setAttribute("data-ratio", cfg.ratio);
+      }
+      ecoModalIframe.title = cfg.iframeTitle;
+      ecoModalIframe.src = `${cfg.src}&autoplay=1`;
+      ecoModal.showModal();
+    });
+  });
+
+  if (ecoModal) {
+    ecoModal.addEventListener("close", () => {
+      ecoModal.returnValue = "";
+      if (ecoModalIframe) {
+        ecoModalIframe.src = "about:blank";
+      }
+    });
+
+    // Fallback for browsers without <dialog closedby="any"> support (e.g., Safari)
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const isOutsideDialog = (e) => {
+        const r = ecoModal.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      ecoModal.addEventListener("pointerdown", (e) => {
+        pressedOutside = isOutsideDialog(e);
+      });
+      ecoModal.addEventListener("pointerup", (e) => {
+        if (pressedOutside && isOutsideDialog(e)) ecoModal.close();
+      });
+    }
+  }
+
   // 手機版主視覺：將倒數計時移入藍色主視覺左下角，桌面版放回活動資訊列
   const countdownEl = document.getElementById("countdown");
   const heroCountdownSlot = document.getElementById("heroCountdownSlot");
