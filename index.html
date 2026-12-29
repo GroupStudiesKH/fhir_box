@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=3.0.22">
+  <link rel="stylesheet" href="css/style.css?v=3.0.24">
 </head>
 
 <body>
@@ -144,98 +144,70 @@
           <div class="countdown" id="countdown" aria-live="polite">
             <span class="countdown-label" data-i18n="banner.countdownLabel">距離發表會</span>
             <div class="countdown-digits" id="countdownDigits">
-              <span class="cd-unit"><strong id="countdownPrimary">—</strong><small id="countdownPrimaryUnit">HOURS</small></span>
+              <span class="cd-unit"><strong id="countdownPrimary">—</strong><small
+                  id="countdownPrimaryUnit">HOURS</small></span>
               <span class="cd-sep" id="countdownColon" aria-hidden="true">:</span>
-              <span class="cd-unit" id="countdownSecondaryWrap"><strong id="countdownSecondary">—</strong><small id="countdownSecondaryUnit">MINUTES</small></span>
+              <span class="cd-unit" id="countdownSecondaryWrap"><strong id="countdownSecondary">—</strong><small
+                  id="countdownSecondaryUnit">MINUTES</small></span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 01 12/29 發表會當天活動專區（Coming Soon，預計四支影片） -->
+    <!-- 01 12/29 發表會當天活動專區 -->
     <section class="launch-videos-section" id="launch-videos">
       <div class="section-inner">
         <h2 class="section-title" data-i18n="launch.title">發表會當天影音專區</h2>
-        <p class="section-lead" data-i18n="launch.lead">2026 年 12 月 29 日發表會現場精彩實況與四支精選影片將於活動後陸續上架，敬請期待。</p>
+        <p class="section-lead" data-i18n="launch.lead">2026 年 12 月 29 日發表會現場精彩實況，三支精選影片現已上架，歡迎線上觀看。</p>
 
-        <div class="launch-coming-banner">
-          <strong class="launch-coming-title">COMING SOON</strong>
-          <p data-i18n="launch.bannerNote">12/29 發表會活動尚未登場，四支現場紀錄影片將於活動後開放線上觀看。</p>
-        </div>
-
-        <!-- 活動後移除 hidden 屬性，即可將各卡片內的 .launch-video-stage 替換為 Vimeo / YouTube iframe -->
-        <div class="launch-video-grid" hidden>
+        <div class="launch-video-grid">
           <article class="launch-video-card">
-            <div class="launch-video-stage">
-              <span class="launch-video-index">VIDEO 01</span>
-              <span class="launch-video-tag">COMING SOON</span>
-              <div class="launch-video-play" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="26" height="26">
-                  <path d="M8 5v14l11-7z" fill="currentColor" />
-                </svg>
+            <button type="button" class="launch-video-trigger" data-launch-video="thds"
+              aria-label="播放 台灣健康資料空間（THDS）介紹影片">
+              <div class="launch-video-stage">
+                <img src="assets/launch-thumb-thds.webp" alt="" class="launch-video-thumb" loading="lazy">
+                <span class="launch-video-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26">
+                    <path d="M8 5v14l11-7z" fill="currentColor" />
+                  </svg>
+                </span>
+                <span class="launch-video-badge">THDS</span>
               </div>
-              <span class="launch-video-release" data-i18n="launch.releaseDate">預計 2026.12.29 後上線</span>
-            </div>
-            <div class="launch-video-body">
-              <span class="launch-status-chip" data-i18n="launch.statusSoon">即將公開</span>
-              <h3 data-i18n="launch.v1.title">12/29 發表會精選影片 01</h3>
-              <p data-i18n="launch.v1.desc">發表會當天精彩實況紀錄，敬請期待影片正式上線。</p>
-            </div>
+              <h3 class="launch-video-title" data-i18n="launch.v1.title">台灣健康資料空間（THDS）介紹影片</h3>
+            </button>
           </article>
 
           <article class="launch-video-card">
-            <div class="launch-video-stage">
-              <span class="launch-video-index">VIDEO 02</span>
-              <span class="launch-video-tag">COMING SOON</span>
-              <div class="launch-video-play" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="26" height="26">
-                  <path d="M8 5v14l11-7z" fill="currentColor" />
-                </svg>
+            <button type="button" class="launch-video-trigger" data-launch-video="thrs"
+              aria-label="播放 台灣健康規則空間（THRS）介紹影片">
+              <div class="launch-video-stage">
+                <img src="assets/launch-thumb-thrs.webp" alt="" class="launch-video-thumb" loading="lazy">
+                <span class="launch-video-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26">
+                    <path d="M8 5v14l11-7z" fill="currentColor" />
+                  </svg>
+                </span>
+                <span class="launch-video-badge">THRS</span>
               </div>
-              <span class="launch-video-release" data-i18n="launch.releaseDate">預計 2026.12.29 後上線</span>
-            </div>
-            <div class="launch-video-body">
-              <span class="launch-status-chip" data-i18n="launch.statusSoon">即將公開</span>
-              <h3 data-i18n="launch.v2.title">12/29 發表會精選影片 02</h3>
-              <p data-i18n="launch.v2.desc">發表會當天精彩實況紀錄，敬請期待影片正式上線。</p>
-            </div>
+              <h3 class="launch-video-title" data-i18n="launch.v2.title">台灣健康規則空間（THRS）介紹影片</h3>
+            </button>
           </article>
 
           <article class="launch-video-card">
-            <div class="launch-video-stage">
-              <span class="launch-video-index">VIDEO 03</span>
-              <span class="launch-video-tag">COMING SOON</span>
-              <div class="launch-video-play" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="26" height="26">
-                  <path d="M8 5v14l11-7z" fill="currentColor" />
-                </svg>
+            <button type="button" class="launch-video-trigger" data-launch-video="thas"
+              aria-label="播放 台灣健康應用空間（THAS）介紹影片">
+              <div class="launch-video-stage">
+                <img src="assets/launch-thumb-thas.webp" alt="" class="launch-video-thumb" loading="lazy">
+                <span class="launch-video-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26">
+                    <path d="M8 5v14l11-7z" fill="currentColor" />
+                  </svg>
+                </span>
+                <span class="launch-video-badge">THAS</span>
               </div>
-              <span class="launch-video-release" data-i18n="launch.releaseDate">預計 2026.12.29 後上線</span>
-            </div>
-            <div class="launch-video-body">
-              <span class="launch-status-chip" data-i18n="launch.statusSoon">即將公開</span>
-              <h3 data-i18n="launch.v3.title">12/29 發表會精選影片 03</h3>
-              <p data-i18n="launch.v3.desc">發表會當天精彩實況紀錄，敬請期待影片正式上線。</p>
-            </div>
-          </article>
-
-          <article class="launch-video-card">
-            <div class="launch-video-stage">
-              <span class="launch-video-index">VIDEO 04</span>
-              <span class="launch-video-tag">COMING SOON</span>
-              <div class="launch-video-play" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="26" height="26">
-                  <path d="M8 5v14l11-7z" fill="currentColor" />
-                </svg>
-              </div>
-              <span class="launch-video-release" data-i18n="launch.releaseDate">預計 2026.12.29 後上線</span>
-            </div>
-            <div class="launch-video-body">
-              <span class="launch-status-chip" data-i18n="launch.statusSoon">即將公開</span>
-              <h3 data-i18n="launch.v4.title">12/29 發表會精選影片 04</h3>
-              <p data-i18n="launch.v4.desc">發表會當天精彩實況紀錄，敬請期待影片正式上線。</p>
-            </div>
+              <h3 class="launch-video-title" data-i18n="launch.v3.title">台灣健康應用空間（THAS）介紹影片</h3>
+            </button>
           </article>
         </div>
       </div>
@@ -270,10 +242,11 @@
           </div>
         </div>
 
-        <p class="eco-lead" data-i18n-html="article.p3">衛福部進一步將這個資料中台定位為全功能的國家級醫療作業系統，<br class="desktop-br">而不只是單純的資料轉換工具，並以此發展三大生態系：</p>
+        <p class="eco-lead" data-i18n-html="article.p3">衛福部進一步將這個資料中台定位為全功能的國家級醫療作業系統，<br
+            class="desktop-br">而不只是單純的資料轉換工具，並以此發展三大生態系：</p>
 
         <div class="eco-grid">
-          <article class="eco-card">
+          <a href="https://thds.mohw.gov.tw/" target="_blank" rel="noopener noreferrer" class="eco-card">
             <div class="eco-card-top">
               <span class="eco-icon" aria-hidden="true">
                 <img src="assets/icon-data-space.svg" alt="" width="44" height="44">
@@ -282,36 +255,16 @@
             </div>
             <h3 data-i18n="article.eco1.title">台灣健康資料空間</h3>
             <p class="eco-desc" data-i18n="article.eco1.desc">成為全國醫療資料交換樞紐，累積高品質、高結構化資料，提供國家智慧醫療發展所需的數據引擎。</p>
-            <div class="eco-menu-wrap">
-              <button type="button" class="eco-menu-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="ecoMenu-thds">
-                <span data-i18n="article.menuTrigger">了解更多</span>
-                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                  <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </button>
-              <ul class="eco-menu" id="ecoMenu-thds" role="menu" hidden>
-                <li role="none">
-                  <button type="button" class="eco-menu-item" role="menuitem" data-eco-video="thds">
-                    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
-                      <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" />
-                      <path d="M6.5 5.4l4.2 2.6-4.2 2.6V5.4z" fill="currentColor" />
-                    </svg>
-                    <span data-i18n="article.watchVideo">介紹影片</span>
-                  </button>
-                </li>
-                <li role="none">
-                  <a href="https://thds.mohw.gov.tw/" target="_blank" rel="noopener noreferrer" class="eco-menu-item" role="menuitem">
-                    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
-                      <path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                    <span data-i18n="article.visitSite">跳轉網站</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </article>
+            <span class="eco-visit">
+              <span data-i18n="article.visitSite">前往網站</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </a>
 
-          <article class="eco-card">
+          <a href="https://thrs.mohw.gov.tw/" target="_blank" rel="noopener noreferrer" class="eco-card">
             <div class="eco-card-top">
               <span class="eco-icon" aria-hidden="true">
                 <img src="assets/icon-rule-space.svg" alt="" width="44" height="44">
@@ -320,36 +273,16 @@
             </div>
             <h3 data-i18n="article.eco2.title">台灣健康規則空間</h3>
             <p class="eco-desc" data-i18n="article.eco2.desc">運用 CQL 將政府與醫療機構的行政申報及公共衛生規則程式化，提升全國行政效率。</p>
-            <div class="eco-menu-wrap">
-              <button type="button" class="eco-menu-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="ecoMenu-thrs">
-                <span data-i18n="article.menuTrigger">了解更多</span>
-                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                  <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </button>
-              <ul class="eco-menu" id="ecoMenu-thrs" role="menu" hidden>
-                <li role="none">
-                  <button type="button" class="eco-menu-item" role="menuitem" data-eco-video="thrs">
-                    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
-                      <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" />
-                      <path d="M6.5 5.4l4.2 2.6-4.2 2.6V5.4z" fill="currentColor" />
-                    </svg>
-                    <span data-i18n="article.watchVideo">介紹影片</span>
-                  </button>
-                </li>
-                <li role="none">
-                  <a href="https://thrs.mohw.gov.tw/" target="_blank" rel="noopener noreferrer" class="eco-menu-item" role="menuitem">
-                    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
-                      <path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                    <span data-i18n="article.visitSite">跳轉網站</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </article>
+            <span class="eco-visit">
+              <span data-i18n="article.visitSite">前往網站</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </a>
 
-          <article class="eco-card">
+          <a href="https://thas.mohw.gov.tw/" target="_blank" rel="noopener noreferrer" class="eco-card">
             <div class="eco-card-top">
               <span class="eco-icon" aria-hidden="true">
                 <img src="assets/icon-app-space.svg" alt="" width="44" height="44">
@@ -358,50 +291,40 @@
             </div>
             <h3 data-i18n="article.eco3.title">台灣健康應用空間</h3>
             <p class="eco-desc" data-i18n="article.eco3.desc">建立國家級醫療應用程式市集，讓醫院共享應用、分工合作，避免重複開發，形成完整的醫療應用生態系。</p>
-            <div class="eco-menu-wrap">
-              <button type="button" class="eco-menu-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="ecoMenu-thas">
-                <span data-i18n="article.menuTrigger">了解更多</span>
-                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                  <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </button>
-              <ul class="eco-menu" id="ecoMenu-thas" role="menu" hidden>
-                <li role="none">
-                  <button type="button" class="eco-menu-item" role="menuitem" data-eco-video="thas">
-                    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
-                      <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" />
-                      <path d="M6.5 5.4l4.2 2.6-4.2 2.6V5.4z" fill="currentColor" />
-                    </svg>
-                    <span data-i18n="article.watchVideo">介紹影片</span>
-                  </button>
-                </li>
-                <li role="none">
-                  <a href="https://thas.mohw.gov.tw/" target="_blank" rel="noopener noreferrer" class="eco-menu-item" role="menuitem">
-                    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
-                      <path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                    <span data-i18n="article.visitSite">跳轉網站</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </article>
+            <span class="eco-visit">
+              <span data-i18n="article.visitSite">前往網站</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </a>
         </div>
 
         <div class="essay-after">
           <p data-i18n="article.p4">此外，整體架構搭配客製化高效能運算設備，加速資料處理與智慧醫療應用。</p>
           <p class="essay-highlight" data-i18n="article.callout">因此，FHIR Box 不只是一套資料交換平台，更是重新定義台灣電子病歷的國家級作業系統。</p>
-          <p data-i18n-html="article.p5">台灣預計於 2025 年完成三家醫學中心試點、2026 年推動全國醫學中心互通，<br class="desktop-br">2027 年起擴展至約 300 家區域及地區醫院，最終延伸至全國上萬家診所。</p>
+          <p data-i18n-html="article.p5">台灣預計於 2025 年完成三家醫學中心試點、2026 年推動全國醫學中心互通，<br class="desktop-br">2027 年起擴展至約 300
+            家區域及地區醫院，最終延伸至全國上萬家診所。</p>
         </div>
 
         <div class="roadmap" aria-label="推動路徑" data-i18n-aria="article.roadmapAria">
-          <div class="roadmap-node"><span class="roadmap-dot" aria-hidden="true"></span><strong data-i18n="article.rm1.year">2025</strong><span class="roadmap-desc" data-i18n="article.rm1.desc">三家醫學中心試點</span></div>
-          <div class="roadmap-node"><span class="roadmap-dot" aria-hidden="true"></span><strong data-i18n="article.rm2.year">2026</strong><span class="roadmap-desc" data-i18n="article.rm2.desc">全國醫學中心互通</span></div>
-          <div class="roadmap-node"><span class="roadmap-dot" aria-hidden="true"></span><strong data-i18n="article.rm3.year">2027 起</strong><span class="roadmap-desc" data-i18n="article.rm3.desc">約 300 家區域及地區醫院</span></div>
-          <div class="roadmap-node"><span class="roadmap-dot" aria-hidden="true"></span><strong data-i18n="article.rm4.year">最終</strong><span class="roadmap-desc" data-i18n="article.rm4.desc">延伸至全國上萬家診所</span></div>
+          <div class="roadmap-node"><span class="roadmap-dot" aria-hidden="true"></span><strong
+              data-i18n="article.rm1.year">2025</strong><span class="roadmap-desc"
+              data-i18n="article.rm1.desc">三家醫學中心試點</span></div>
+          <div class="roadmap-node"><span class="roadmap-dot" aria-hidden="true"></span><strong
+              data-i18n="article.rm2.year">2026</strong><span class="roadmap-desc"
+              data-i18n="article.rm2.desc">全國醫學中心互通</span></div>
+          <div class="roadmap-node"><span class="roadmap-dot" aria-hidden="true"></span><strong
+              data-i18n="article.rm3.year">2027 起</strong><span class="roadmap-desc" data-i18n="article.rm3.desc">約 300
+              家區域及地區醫院</span></div>
+          <div class="roadmap-node"><span class="roadmap-dot" aria-hidden="true"></span><strong
+              data-i18n="article.rm4.year">最終</strong><span class="roadmap-desc"
+              data-i18n="article.rm4.desc">延伸至全國上萬家診所</span></div>
         </div>
 
-        <p class="article-closing" data-i18n="article.closing">這條不必汰換既有系統、以標準化促進互通、以平台帶動生態系的道路，不僅能加速台灣數位醫療發展，也有機會為全球其他國家提供一套更有效率、可負擔且可逐步實現的數位健康轉型新模式。</p>
+        <p class="article-closing" data-i18n="article.closing">
+          這條不必汰換既有系統、以標準化促進互通、以平台帶動生態系的道路，不僅能加速台灣數位醫療發展，也有機會為全球其他國家提供一套更有效率、可負擔且可逐步實現的數位健康轉型新模式。</p>
       </div>
     </section>
 
@@ -409,7 +332,8 @@
     <section class="video-archive-section" id="event-videos">
       <div class="section-inner">
         <h2 class="section-title" data-i18n="videos.title">從徵案交流到跨層級互通：兩年多的推動歷程</h2>
-        <p class="section-lead" data-i18n="videos.lead">自 2024 年 10 月跨院 FHIR 資料中台試辦計畫徵案交流會啟程，歷經工作坊、試點布建、成果發表與認證實驗室成立，一步步走到 2026 年 12 月 29 日的臺灣實現跨層級醫院病歷互通里程碑，實現資料能互通、規則能共用、應用能落地之願景。</p>
+        <p class="section-lead" data-i18n="videos.lead">自 2024 年 10 月跨院 FHIR
+          資料中台試辦計畫徵案交流會啟程，歷經工作坊、試點布建、成果發表與認證實驗室成立，一步步走到 2026 年 12 月 29 日的臺灣實現跨層級醫院病歷互通里程碑，實現資料能互通、規則能共用、應用能落地之願景。</p>
 
         <div class="video-archive-layout">
           <div class="video-player-col">
@@ -419,8 +343,7 @@
                   src="https://player.vimeo.com/video/1258223350?h=1378bde278&amp;autopause=0&amp;cc=0&amp;transcript=0&amp;player_id=0&amp;app_id=58479"
                   frameborder="0"
                   allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  title="次世代大事紀_21場_20261227_145219"></iframe>
+                  referrerpolicy="strict-origin-when-cross-origin" title="次世代大事紀_21場_20261227_145219"></iframe>
               </div>
               <div class="video-now-playing" aria-live="polite">
                 <div class="video-now-meta">
@@ -461,14 +384,14 @@
                       class="vc-time">00:00 – 00:43</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="1" data-start="43" data-end="118"
                   data-date="2024.11.08" data-range="00:43 – 01:58" data-dur="1:15"><span
-                    class="vc-title">2024年衛生福利部SMART on FHIR工作坊</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">1:15</span><span
+                    class="vc-title">2024年衛生福利部SMART on FHIR工作坊</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">1:15</span><span
                       class="vc-date">2024.11.08</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">00:43 – 01:58</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="2" data-start="118" data-end="171"
                   data-date="2024.11.11" data-range="01:58 – 02:51" data-dur="0:53"><span
-                    class="vc-title">FHIR工具工作坊訓練課程</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">0:53</span><span
+                    class="vc-title">FHIR工具工作坊訓練課程</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">0:53</span><span
                       class="vc-date">2024.11.11</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">01:58 – 02:51</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="3" data-start="171" data-end="214"
@@ -479,62 +402,61 @@
                       class="vc-time">02:51 – 03:34</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="4" data-start="214" data-end="306"
                   data-date="2025.03.12" data-range="03:34 – 05:06" data-dur="1:32"><span
-                    class="vc-title">醫療資訊標準大平台啟動會議＋辦理FHIR課程一天活動</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">1:32</span><span
+                    class="vc-title">醫療資訊標準大平台啟動會議＋辦理FHIR課程一天活動</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">1:32</span><span
                       class="vc-date">2025.03.12</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">03:34 – 05:06</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="5" data-start="306" data-end="330"
                   data-date="2025.07.30" data-range="05:06 – 05:30" data-dur="0:24"><span
-                    class="vc-title">前往台北馬偕布建/落地</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">0:24</span><span
+                    class="vc-title">前往台北馬偕布建/落地</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">0:24</span><span
                       class="vc-date">2025.07.30</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">05:06 – 05:30</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="6" data-start="330" data-end="465"
                   data-date="2025.10.13" data-range="05:30 – 07:45" data-dur="2:15"><span
-                    class="vc-title">台灣第一屆CQL國際研討會暨工作坊</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">2:15</span><span
+                    class="vc-title">台灣第一屆CQL國際研討會暨工作坊</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">2:15</span><span
                       class="vc-date">2025.10.13</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">05:30 – 07:45</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="7" data-start="465" data-end="613"
-                  data-date="2025.10.14" data-range="07:45 – 10:13" data-dur="2:28"><span
-                    class="vc-title">台灣50優良 SMART on FHIR 應用程式徵案說明會暨工作坊</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">2:28</span><span
+                  data-date="2025.10.14" data-range="07:45 – 10:13" data-dur="2:28"><span class="vc-title">台灣50優良 SMART
+                    on FHIR 應用程式徵案說明會暨工作坊</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">2:28</span><span
                       class="vc-date">2025.10.14</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">07:45 – 10:13</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="8" data-start="613" data-end="776"
-                  data-date="2025.10.28" data-range="10:13 – 12:56" data-dur="2:43"><span
-                    class="vc-title">RxNorm Taiwan 2025 國際研討會暨實務工作坊</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">2:43</span><span
+                  data-date="2025.10.28" data-range="10:13 – 12:56" data-dur="2:43"><span class="vc-title">RxNorm Taiwan
+                    2025 國際研討會暨實務工作坊</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">2:43</span><span
                       class="vc-date">2025.10.28</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">10:13 – 12:56</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="9" data-start="776" data-end="846"
-                  data-date="2025.11.11" data-range="12:56 – 14:06" data-dur="1:10"><span
-                    class="vc-title">FHIR 介紹及提案說明會</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">1:10</span><span
-                      class="vc-date">2025.11.11</span><span class="vc-sep" aria-hidden="true">|</span><span
-                      class="vc-time">12:56 – 14:06</span></span></button></li>
+                  data-date="2025.11.11" data-range="12:56 – 14:06" data-dur="1:10"><span class="vc-title">FHIR
+                    介紹及提案說明會</span><span class="vc-meta"><span class="vc-play-icon" aria-hidden="true">▶</span><span
+                      class="vc-dur">1:10</span><span class="vc-date">2025.11.11</span><span class="vc-sep"
+                      aria-hidden="true">|</span><span class="vc-time">12:56 – 14:06</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="10" data-start="846"
                   data-end="955" data-date="2025.12.15" data-range="14:06 – 15:55" data-dur="1:49"><span
-                    class="vc-title">跨院FHIR資料中台 成果發表會</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">1:49</span><span
+                    class="vc-title">跨院FHIR資料中台 成果發表會</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">1:49</span><span
                       class="vc-date">2025.12.15</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">14:06 – 15:55</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="11" data-start="955"
                   data-end="1047" data-date="2025.12.22-23" data-range="15:55 – 17:27" data-dur="1:32"><span
-                    class="vc-title">第一屆國際 FHIR 伺服器效能競賽 頒獎發表會</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">1:32</span><span
+                    class="vc-title">第一屆國際 FHIR 伺服器效能競賽 頒獎發表會</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">1:32</span><span
                       class="vc-date">2025.12.22-23</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">15:55 – 17:27</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="12" data-start="1047"
                   data-end="1178" data-date="2026.01.14" data-range="17:27 – 19:38" data-dur="2:11"><span
-                    class="vc-title">主權雲應用發表會</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">2:11</span><span
+                    class="vc-title">主權雲應用發表會</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">2:11</span><span
                       class="vc-date">2026.01.14</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">17:27 – 19:38</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="13" data-start="1178"
                   data-end="1290" data-date="2026.01.28" data-range="19:38 – 21:30" data-dur="1:52"><span
-                    class="vc-title">AI算力中心暨跨國聯邦學習平台 啟動大會</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">1:52</span><span
+                    class="vc-title">AI算力中心暨跨國聯邦學習平台 啟動大會</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">1:52</span><span
                       class="vc-date">2026.01.28</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">19:38 – 21:30</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="14" data-start="1290"
@@ -545,44 +467,44 @@
                       class="vc-time">21:30 – 23:46</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="15" data-start="1426"
                   data-end="1520" data-date="2026.04.30" data-range="23:46 – 25:20" data-dur="1:34"><span
-                    class="vc-title">公私協力FHIR 廠商認證交流會</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">1:34</span><span
+                    class="vc-title">公私協力FHIR 廠商認證交流會</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">1:34</span><span
                       class="vc-date">2026.04.30</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">23:46 – 25:20</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="16" data-start="1520"
                   data-end="1633" data-date="2026.06.02" data-range="25:20 – 27:13" data-dur="1:53"><span
-                    class="vc-title">FHIR BOX說明會</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">1:53</span><span
+                    class="vc-title">FHIR BOX說明會</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">1:53</span><span
                       class="vc-date">2026.06.02</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">25:20 – 27:13</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="17" data-start="1633"
                   data-end="1709" data-date="2026.07.31" data-range="27:13 – 28:29" data-dur="1:16"><span
-                    class="vc-title">國家電子病歷認證實驗室認證辦法說明會</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">1:16</span><span
+                    class="vc-title">國家電子病歷認證實驗室認證辦法說明會</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">1:16</span><span
                       class="vc-date">2026.07.31</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">27:13 – 28:29</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="18" data-start="1709"
                   data-end="1774" data-date="2026.08.05" data-range="28:29 – 29:34" data-dur="1:05"><span
-                    class="vc-title">國家醫療資訊認證實驗室 認證辦法說明會・整體方案解決驗證</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">1:05</span><span
+                    class="vc-title">國家醫療資訊認證實驗室 認證辦法說明會・整體方案解決驗證</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">1:05</span><span
                       class="vc-date">2026.08.05</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">28:29 – 29:34</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="19" data-start="1774"
                   data-end="1850" data-date="2026.08.18" data-range="29:34 – 30:50" data-dur="1:16"><span
-                    class="vc-title">國家數位健康互通性與效能認證實驗室 成立大會</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">1:16</span><span
+                    class="vc-title">國家數位健康互通性與效能認證實驗室 成立大會</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">1:16</span><span
                       class="vc-date">2026.08.18</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">29:34 – 30:50</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="20" data-start="1850"
                   data-end="1925" data-date="2026.12.07" data-range="30:50 – 32:05" data-dur="1:15"><span
-                    class="vc-title">Rxnorm Taiwan 2026國際研討會（精華1）</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">1:15</span><span
+                    class="vc-title">Rxnorm Taiwan 2026國際研討會（精華1）</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">1:15</span><span
                       class="vc-date">2026.12.07</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">30:50 – 32:05</span></span></button></li>
               <li><button type="button" class="video-chapter-btn" data-chapter-index="21" data-start="1925" data-end=""
-                  data-date="2026.12.07" data-range="32:05 – 結尾" data-dur="精華2"><span
-                    class="vc-title">Rxnorm Taiwan 2026國際研討會（精華2）</span><span class="vc-meta"><span
-                      class="vc-play-icon" aria-hidden="true">▶</span><span class="vc-dur">精華2</span><span
+                  data-date="2026.12.07" data-range="32:05 – 結尾" data-dur="精華2"><span class="vc-title">Rxnorm Taiwan
+                    2026國際研討會（精華2）</span><span class="vc-meta"><span class="vc-play-icon"
+                      aria-hidden="true">▶</span><span class="vc-dur">精華2</span><span
                       class="vc-date">2026.12.07</span><span class="vc-sep" aria-hidden="true">|</span><span
                       class="vc-time">32:05 – 結尾</span></span></button></li>
             </ol>
@@ -634,23 +556,21 @@
       <div class="eco-modal-header">
         <h1 class="eco-modal-title" id="ecoVideoModalTitle"></h1>
         <form method="dialog">
-          <button type="submit" class="eco-modal-close" aria-label="關閉影片視窗" data-i18n-aria="article.modalCloseAria" autofocus>&times;</button>
+          <button type="submit" class="eco-modal-close" aria-label="關閉影片視窗" data-i18n-aria="article.modalCloseAria"
+            autofocus>&times;</button>
         </form>
       </div>
       <div class="eco-modal-video-wrap" id="ecoModalVideoWrap">
-        <iframe id="ecoModalIframe"
-          src="about:blank"
-          frameborder="0"
+        <iframe id="ecoModalIframe" src="about:blank" frameborder="0"
           allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          title=""></iframe>
+          referrerpolicy="strict-origin-when-cross-origin" title=""></iframe>
       </div>
     </div>
   </dialog>
 
   <script src="https://player.vimeo.com/api/player.js"></script>
-  <script src="js/i18n.js?v=3.0.2"></script>
-  <script src="js/main.js?v=3.0.3"></script>
+  <script src="js/i18n.js?v=3.0.3"></script>
+  <script src="js/main.js?v=3.0.5"></script>
 </body>
 
 </html>
